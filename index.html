@@ -1619,6 +1619,11 @@
     searchTimer = setTimeout(function () { renderSearch(val); }, 220);
   });
 
+  // начинаем грузить индекс людей, как только коснулись поиска
+  $("usearch").addEventListener("focus", function () {
+    ensureUsers().catch(function () {});
+  });
+
   window.addEventListener("hashchange", route);
   $("chips").addEventListener("click", function (ev) {
     var b = ev.target.closest ? ev.target.closest(".chip") : null;
