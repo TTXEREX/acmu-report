@@ -127,6 +127,46 @@
   .help p{margin-top:6px;line-height:1.55;max-width:70ch}
   .help code{background:#eef4fd;border:1px solid #d5e2f4;border-radius:3px;padding:1px 4px;font-size:12px}
 
+  .namefind{position:relative;margin-top:8px;max-width:460px}
+  .namefind input{
+    width:100%;padding:9px 12px;font-size:14px;font-family:inherit;
+    border:1px solid #cfe0f0;border-radius:6px;background:#fbfdff;color:var(--ink);outline:none;
+  }
+  .namefind input:focus{border-color:#2f6ea8;box-shadow:0 0 0 3px rgba(47,110,168,.12)}
+  .suggest{
+    position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;max-height:300px;overflow:auto;
+    background:#fff;border:1px solid #b9cfe6;border-radius:6px;
+    box-shadow:0 12px 34px rgba(20,50,90,.18);
+  }
+  .suggest button{
+    display:block;width:100%;text-align:left;padding:8px 11px;border:0;background:transparent;
+    font:inherit;font-size:13px;color:var(--ink);cursor:pointer;
+  }
+  .suggest button:hover,.suggest button:focus{background:#e4f0fd}
+  .suggest small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+
+  .welcome{animation:rise .45s var(--ease) both}
+  .welcome-card{
+    padding:18px;border:1px solid #c9d6e8;border-radius:var(--r);
+    background:radial-gradient(120% 180% at 0% 0%, #eaf6ff 0%, #ffffff 60%);
+    box-shadow:var(--shadow-sm);
+  }
+  .welcome-card h2{font-family:Georgia,"Times New Roman",serif;font-size:19px;color:#1b3f68;margin-bottom:10px}
+  .quick{display:flex;flex-wrap:wrap;gap:8px}
+  .quick button{
+    font-family:inherit;font-size:13px;font-weight:700;padding:9px 13px;border-radius:6px;cursor:pointer;
+    border:1px solid #b9cfe6;background:#fff;color:#1b3f68;
+    transition:transform .15s var(--ease),box-shadow .15s,background .15s;
+  }
+  .quick button:hover{transform:translateY(-1px);background:#eef6ff;box-shadow:0 4px 12px rgba(34,68,102,.12)}
+  .wstat{margin-top:12px;font-size:12px;color:var(--muted)}
+
+  .check{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;margin-left:auto}
+  .check input{accent-color:#224466;width:14px;height:14px}
+  .ok{color:#15803d;font-weight:700;margin-right:2px}
+  .toplist li.me{background:#e8f5ff;box-shadow:inset 3px 0 0 #2f8ea0}
+  :focus-visible{outline:2px solid #2f8ea0;outline-offset:2px}
+
   .recent{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12px;color:var(--muted)}
   .recent b{font-weight:400;letter-spacing:.02em}
   .recent button{
@@ -469,6 +509,18 @@
   [data-theme="dark"] .theme-btn{color:#cfe6ff;border-color:rgba(255,255,255,.25)}
   [data-theme="dark"] .find button{box-shadow:0 2px 0 rgba(0,0,0,.3)}
   [data-theme="dark"] .progress-head span{color:#8fa8c0}
+  [data-theme="dark"] .namefind input{background:#0c1724;border-color:#2a445e;color:#e6f0fb}
+  [data-theme="dark"] .suggest{background:#122234;border-color:#2a445e}
+  [data-theme="dark"] .suggest button{color:#e6f0fb}
+  [data-theme="dark"] .suggest button:hover,[data-theme="dark"] .suggest button:focus{background:#1a3049}
+  [data-theme="dark"] .welcome-card{background:radial-gradient(120% 180% at 0% 0%, #16324a 0%, #0f1b2a 60%);border-color:#2a4a6b}
+  [data-theme="dark"] .welcome-card h2{color:#cfe6ff}
+  [data-theme="dark"] .quick button{background:#122234;border-color:#2a445e;color:#cfe6ff}
+  [data-theme="dark"] .quick button:hover{background:#16293f}
+  [data-theme="dark"] .check{color:#8fa8c0}
+  [data-theme="dark"] .ok{color:#39b26b}
+  [data-theme="dark"] .toplist li.me{background:#16324a;box-shadow:inset 3px 0 0 #39b26b}
+  [data-theme="dark"] :focus-visible{outline-color:#88ddff}
 </style>
 </head>
 <body>
@@ -502,6 +554,10 @@
       <input id="id" inputmode="numeric" pattern="[0-9]*" placeholder="Например, 582621" aria-label="ID на acmu.ru">
       <button type="submit" id="go">Показать</button>
     </form>
+    <div class="namefind">
+      <input id="nsearch" placeholder="…или найди по имени" autocomplete="off" aria-label="Поиск по имени" role="combobox" aria-expanded="false" aria-controls="nsuggest">
+      <div class="suggest" id="nsuggest" hidden></div>
+    </div>
     <details class="help">
       <summary>Где взять свой ID?</summary>
       <p>Открой <a href="https://acmu.ru/" target="_blank" rel="noopener noreferrer">acmu.ru</a>, войди и зайди в «Визитку». В адресе страницы будет <code>id=582621</code> — это и есть твой ID. Или найди себя в <a href="https://acmu.ru/index.asp?main=rating" target="_blank" rel="noopener noreferrer">рейтинге</a>.</p>
@@ -510,6 +566,17 @@
   </div>
 
   <div class="content">
+    <div class="welcome" id="welcome">
+      <div class="welcome-card">
+        <h2>Что показать?</h2>
+        <div class="quick">
+          <button type="button" data-go="top">🏆 Топ-100</button>
+          <button type="button" data-go="tasks">📚 Все задачи</button>
+          <button type="button" id="randProfile">🎲 Случайный профиль</button>
+        </div>
+        <div class="wstat" id="wstat"></div>
+      </div>
+    </div>
     <div class="stats" id="stats" hidden>
       <div class="stat"><b id="s1">0</b><i>задач</i></div>
       <div class="stat"><b id="s2">0%</b><i>средняя сложность</i></div>
@@ -609,6 +676,7 @@
             <button type="button" class="chip" data-diff="mid">средние 34–66%</button>
             <button type="button" class="chip" data-diff="hard">сложные 67%+</button>
           </div>
+          <label class="check" id="tonlyWrap" hidden><input type="checkbox" id="tunsolved"> только нерешённые</label>
           <span id="tfound" style="font-size:12px;color:var(--muted);align-self:center"></span>
         </div>
         <ul id="tasksList"></ul>
@@ -656,6 +724,7 @@
   var profile = null, tasks = null, catalogIds = null, currentId = null;
   var meta = null, taskStats = null, topData = null, currentView = "profile", topMode = "byTasks";
   var usersIndex = null, usersPromise = null, searchTimer = null;
+  var idsList = null, nTimer = null;
   var state = { q: "", sort: "pct-desc", diff: "all", limit: 120, mode: "solved" };
   var tstate = { q: "", sort: "pct-desc", diff: "all", limit: 100 };
   var LS_ID = "acmu_last_id";
@@ -819,6 +888,7 @@
 
   function render() {
     var solved = profile.solved || [];
+    $("welcome").hidden = true;
     var sum = 0;
     solved.forEach(function (t) { sum += taskPct(t); });
     var avg = solved.length ? Math.round(sum / solved.length) : 0;
@@ -1195,6 +1265,8 @@
         document.title = (profile.name || ("ID " + id)) + " — задачи acmu.ru";
       }
       if (opts && opts.hash) highlightHash();
+      if (currentView === "tasks" && tasks) renderCatalog();
+      if (currentView === "top" && topData && !$("usearch").value.trim()) renderTop(topMode);
     } catch (e) {
       $("loading").hidden = true;
       $("go").disabled = false;
@@ -1258,14 +1330,64 @@
       $("meta").textContent = "в базе " + meta.users + " " + plural(meta.users, "профиль", "профиля", "профилей") +
         ", " + meta.tasks + " " + plural(meta.tasks, "задача", "задачи", "задач");
       renderCatalogMeta();
+      renderWelcome();
       return meta;
     } catch (e) {
       return null;
     }
   }
 
-  function renderCatalogMeta() {
+  function renderWelcome() {
     if (!meta) return;
+    var n = meta.users, t = meta.tasks, s = meta.solvedTotal || 0;
+    $("wstat").textContent = n + " " + plural(n, "профиль", "профиля", "профилей") + " · " +
+      t + " " + plural(t, "задача", "задачи", "задач") + " · " +
+      s + " " + plural(s, "решение", "решения", "решений");
+  }
+
+  async function randomProfile() {
+    try {
+      if (!idsList) {
+        var r = await fetch("data/ids.json?v=" + Date.now(), { cache: "no-store" });
+        idsList = await r.json();
+      }
+      var id = idsList[Math.floor(Math.random() * idsList.length)];
+      $("id").value = id;
+      show(id);
+    } catch (e) {
+      toast("Не удалось выбрать профиль");
+    }
+  }
+
+  function renderSuggest(q) {
+    q = (q || "").trim();
+    var box = $("nsuggest");
+    if (q.length < 2) { box.hidden = true; return; }
+    ensureUsers().then(function () {
+      var found = findUsers(q, 8);
+      box.textContent = "";
+      if (!found.length) { box.hidden = true; return; }
+      found.forEach(function (u) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = u[1];
+        var s = document.createElement("small");
+        s.textContent = "ID " + u[0] + " · " + u[2] + " " + plural(u[2], "задача", "задачи", "задач");
+        b.appendChild(s);
+        b.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+        b.addEventListener("click", function () {
+          box.hidden = true;
+          $("nsearch").value = "";
+          $("id").value = u[0];
+          show(u[0]);
+        });
+        box.appendChild(b);
+      });
+      box.hidden = false;
+    }).catch(function () { box.hidden = true; });
+  }
+
+  function renderCatalogMeta() {    if (!meta) return;
     var n = catalogIds ? catalogIds.length : (meta.tasks || 0);
     var avg = 0;
     if (catalogIds) {
@@ -1302,6 +1424,9 @@
   function renderCatalog() {
     if (!tasks || !catalogIds) return;
     var q = tstate.q.toLowerCase();
+    var have = {};
+    if (profile) solvedSet().forEach(function (t) { have[t] = 1; });
+    $("tonlyWrap").hidden = !profile;
     var rows = catalogIds.map(function (t) {
       return {
         id: t,
@@ -1321,6 +1446,9 @@
         if (tstate.diff === "mid") return r.pct >= 34 && r.pct < 67;
         return r.pct >= 67;
       });
+    }
+    if (profile && $("tunsolved").checked) {
+      rows = rows.filter(function (r) { return !have[r.id]; });
     }
     rows.sort(function (a, b) {
       if (tstate.sort === "id") return a.id - b.id;
@@ -1343,6 +1471,12 @@
       }
       var t = document.createElement("span");
       t.className = "t";
+      if (profile && have[r.id]) {
+        var ok = document.createElement("span");
+        ok.className = "ok";
+        ok.textContent = "✓";
+        t.appendChild(ok);
+      }
       var num = document.createElement("span");
       num.className = "num";
       num.textContent = "№" + r.id;
@@ -1428,6 +1562,10 @@
       small.textContent = "ID " + u.id + " · " + u.n + " " + plural(u.n, "задача", "задачи", "задач") +
         " · " + u.hard + " " + plural(u.hard, "сложная", "сложные", "сложных") +
         " · место " + u.place;
+      if (profile && String(u.id) === String(profile.id)) {
+        li.classList.add("me");
+        small.textContent += " · это ты";
+      }
       t.appendChild(a);
       t.appendChild(small);
 
@@ -1460,6 +1598,32 @@
     return usersPromise;
   }
 
+  function findUsers(q, limit) {
+    q = (q || "").trim().toLowerCase();
+    if (q.length < 2 || !usersIndex) return [];
+    function score(u) {
+      var name = String(u[1]).toLowerCase();
+      if (String(u[0]).indexOf(q) === 0) return 0;
+      if (name.lastIndexOf(q, 0) === 0) return 0;
+      var words = name.split(/\s+/);
+      for (var i = 0; i < words.length; i++) {
+        if (words[i].indexOf(q) === 0) return 1;
+      }
+      return 2;
+    }
+    var found = [];
+    for (var i = 0; i < usersIndex.length; i++) {
+      var u = usersIndex[i];
+      if (String(u[0]).indexOf(q) === 0 || String(u[1]).toLowerCase().indexOf(q) >= 0) {
+        found.push(u);
+      }
+    }
+    found.sort(function (a, b) {
+      return (score(a) - score(b)) || (b[2] - a[2]) || a[1].localeCompare(b[1], "ru");
+    });
+    return found.slice(0, limit || 50);
+  }
+
   function renderSearch(q) {
     q = (q || "").trim().toLowerCase();
     var titles = { byTasks: "по числу задач", byRating: "по рейтингу", byHard: "по сложным задачам" };
@@ -1476,28 +1640,8 @@
     list.appendChild(wait);
     $("topTitle").innerHTML = "Поиск <span>по имени или ID</span>";
 
-    ensureUsers().then(function (index) {
-      function score(u) {
-        var name = String(u[1]).toLowerCase();
-        if (String(u[0]).indexOf(q) === 0) return 0;
-        if (name.lastIndexOf(q, 0) === 0) return 0;
-        var words = name.split(/\s+/);
-        for (var i = 0; i < words.length; i++) {
-          if (words[i].indexOf(q) === 0) return 1;
-        }
-        return 2;
-      }
-      var found = [];
-      for (var i = 0; i < index.length; i++) {
-        var u = index[i];
-        if (String(u[0]).indexOf(q) === 0 || String(u[1]).toLowerCase().indexOf(q) >= 0) {
-          found.push(u);
-        }
-      }
-      found.sort(function (a, b) {
-        return (score(a) - score(b)) || (b[2] - a[2]) || a[1].localeCompare(b[1], "ru");
-      });
-      found = found.slice(0, 50);
+    ensureUsers().then(function () {
+      var found = findUsers(q, 50);
       list.textContent = "";
       var frag = document.createDocumentFragment();
       found.forEach(function (u, i) {
@@ -1513,6 +1657,10 @@
         var small = document.createElement("small");
         small.textContent = "ID " + u[0] + " · " + u[2] + " " + plural(u[2], "задача", "задачи", "задач") +
           " · место " + u[3];
+        if (profile && String(u[0]) === String(profile.id)) {
+          li.classList.add("me");
+          small.textContent += " · это ты";
+        }
         t.appendChild(a);
         t.appendChild(small);
         var val = document.createElement("b");
@@ -1540,7 +1688,10 @@
     $("viewTop").hidden = view !== "top";
     var links = document.querySelectorAll("#topnav a");
     Array.prototype.forEach.call(links, function (a) {
-      a.classList.toggle("on", a.getAttribute("data-view") === view);
+      var on = a.getAttribute("data-view") === view;
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     });
     if (view === "tasks") { document.title = "Все задачи acmu.ru"; ensureCatalog(); }
     else if (view === "top") { document.title = "Топ acmu.ru"; ensureTop(); }
@@ -1637,6 +1788,30 @@
     ensureUsers().catch(function () {});
   });
 
+  $("nsearch").addEventListener("focus", function () {
+    ensureUsers().catch(function () {});
+  });
+  $("nsearch").addEventListener("input", function () {
+    var val = this.value;
+    clearTimeout(nTimer);
+    nTimer = setTimeout(function () { renderSuggest(val); }, 180);
+  });
+  $("nsearch").addEventListener("blur", function () {
+    setTimeout(function () { $("nsuggest").hidden = true; }, 160);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#welcome [data-go]"), function (b) {
+    b.addEventListener("click", function () {
+      location.hash = "#" + b.getAttribute("data-go");
+    });
+  });
+  $("randProfile").addEventListener("click", randomProfile);
+
+  $("tunsolved").addEventListener("change", function () {
+    tstate.limit = 100;
+    renderCatalog();
+  });
+
   window.addEventListener("hashchange", route);
   $("chips").addEventListener("click", function (ev) {
     var b = ev.target.closest ? ev.target.closest(".chip") : null;
@@ -1687,13 +1862,27 @@
   $("topBtn").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "/" && document.activeElement !== $("q") && document.activeElement !== $("id")) {
+    var tag = document.activeElement && document.activeElement.tagName;
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag);
+    if (ev.key === "/" && !typing) {
       ev.preventDefault();
-      $("q").focus();
+      if (currentView === "tasks") $("tq").focus();
+      else if (currentView === "top") $("usearch").focus();
+      else if (profile) $("q").focus();
+      else $("id").focus();
     }
-    if (ev.key === "Escape" && document.activeElement === $("q")) {
-      $("q").value = ""; state.q = ""; state.limit = PAGE;
-      if (profile) drawList();
+    if (ev.key === "Escape") {
+      if (document.activeElement === $("q")) {
+        $("q").value = ""; state.q = ""; state.limit = PAGE;
+        if (profile) drawList();
+      } else if (document.activeElement === $("tq")) {
+        $("tq").value = ""; tstate.q = ""; tstate.limit = 100;
+        renderCatalog();
+      } else if (document.activeElement === $("usearch")) {
+        $("usearch").value = ""; renderSearch("");
+      } else if (document.activeElement === $("nsearch")) {
+        $("nsearch").value = ""; $("nsuggest").hidden = true;
+      }
     }
   });
 
