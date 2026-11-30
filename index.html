@@ -1464,13 +1464,27 @@
     $("topTitle").innerHTML = "Поиск <span>по имени или ID</span>";
 
     ensureUsers().then(function (index) {
+      function score(u) {
+        var name = String(u[1]).toLowerCase();
+        if (String(u[0]).indexOf(q) === 0) return 0;
+        if (name.lastIndexOf(q, 0) === 0) return 0;
+        var words = name.split(/\s+/);
+        for (var i = 0; i < words.length; i++) {
+          if (words[i].indexOf(q) === 0) return 1;
+        }
+        return 2;
+      }
       var found = [];
-      for (var i = 0; i < index.length && found.length < 50; i++) {
+      for (var i = 0; i < index.length; i++) {
         var u = index[i];
         if (String(u[0]).indexOf(q) === 0 || String(u[1]).toLowerCase().indexOf(q) >= 0) {
           found.push(u);
         }
       }
+      found.sort(function (a, b) {
+        return (score(a) - score(b)) || (b[2] - a[2]) || a[1].localeCompare(b[1], "ru");
+      });
+      found = found.slice(0, 50);
       list.textContent = "";
       var frag = document.createDocumentFragment();
       found.forEach(function (u, i) {
