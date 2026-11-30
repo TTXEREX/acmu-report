@@ -10,6 +10,16 @@
 <meta property="og:type" content="website">
 <title>Задачи acmu.ru по ID</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23224466'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%2388ddff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("acmu_theme");
+    if (t === "dark" || (!t && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  } catch (e) {}
+})();
+</script>
 <style>
   :root{
     --navy:#224466; --deep:#001a44; --sky:#88ddff;
@@ -143,6 +153,44 @@
     transition:background .15s, transform .15s var(--ease);
   }
   .random:hover{background:#e4f0fd;transform:translateY(-1px)}
+
+  /* --- навигация и темы --- */
+  .topnav{display:flex;gap:2px;align-items:center;margin:0 auto}
+  .topnav a{
+    color:#a9c8e3;text-decoration:none;font-size:12px;padding:3px 9px;border-radius:5px;
+    transition:background .15s,color .15s;
+  }
+  .topnav a:hover{background:rgba(255,255,255,.1);color:#eaf6ff}
+  .topnav a.on{background:rgba(136,221,255,.18);color:#bfe6ff}
+  .theme-btn{
+    margin-left:8px;padding:3px 7px;font-size:13px;line-height:1;cursor:pointer;
+    color:#d7e8f7;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:6px;
+    transition:background .15s;
+  }
+  .theme-btn:hover{background:rgba(255,255,255,.12)}
+  .view[hidden]{display:none}
+  #viewProfile, .view{display:flex;flex-direction:column;flex:1;min-width:0}
+  #viewProfile[hidden]{display:none}
+
+  .topmodes{align-self:flex-start;padding:4px;border:1px solid #c3d6ea;border-radius:999px;background:#fff}
+  .topmodes .modes{border:0}
+
+  .toplist li{grid-template-columns:34px minmax(0,1fr) auto;align-items:center}
+  .toplist .rank{font-weight:700;color:#9db3cb;text-align:right;font-variant-numeric:tabular-nums}
+  .toplist li:nth-child(-n+3) .rank{color:#b45309}
+  .toplist .t{display:block}
+  .toplist .t a{font-weight:600}
+  .toplist .t small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:2px}
+  .toplist .rating{font-weight:700;color:#123a5e;font-variant-numeric:tabular-nums;text-align:right;font-size:13px}
+
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .badge{
+    font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid #cfe0f0;
+    background:linear-gradient(180deg,#f7fbff,#eaf4ff);color:#1b3f68;
+    animation:popIn .4s var(--ease) both;
+  }
+  .cnt{font-size:11.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .num{flex:0 0 auto;font-size:11px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
 
   .content{display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap) var(--pad);flex:1}
 
@@ -353,16 +401,89 @@
     .card{break-inside:avoid}
     .tools,.cp,.toast,.find,.share,.top,.more{display:none !important}
     .topbar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    [data-theme="dark"] body,[data-theme="dark"] .page{background:#fff !important;color:#0b1a2b !important}
+    [data-theme="dark"] .card,[data-theme="dark"] .stat,[data-theme="dark"] .progress-card,[data-theme="dark"] .hero{background:#fff !important}
+    [data-theme="dark"] h1,[data-theme="dark"] .t,[data-theme="dark"] .stat b,[data-theme="dark"] .card h2,[data-theme="dark"] .rating{color:#0b1a2b !important;text-shadow:none !important}
+    [data-theme="dark"] .card h2{background:#cdeeff !important}
   }
+
+  /* ---------- тёмная тема ---------- */
+  [data-theme="dark"]{color-scheme:dark}
+  [data-theme="dark"] body{
+    color:#dbe7f5;
+    background:
+      radial-gradient(120% 55% at 50% 0%, #14263a 0%, transparent 62%),
+      linear-gradient(#0a1420,#0d1826) fixed;
+  }
+  [data-theme="dark"] .page{background:#0f1b2a;border-color:#24384d;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+  [data-theme="dark"] .topbar{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 1px,transparent 1px 7px),linear-gradient(180deg,#14283b,#0f1e2e 55%,#0b1724);border-bottom-color:#08131e}
+  [data-theme="dark"] .hero{background:radial-gradient(130% 170% at 105% -30%, #17324b 0%, #0f1b2a 58%);border-bottom-color:#2a4a6b}
+  [data-theme="dark"] h1{color:#cfe6ff;text-shadow:0 1px 0 #0b1622,0 2px 0 #0a121c}
+  [data-theme="dark"] .sub,[data-theme="dark"] .help,[data-theme="dark"] .recent,[data-theme="dark"] .tm,[data-theme="dark"] .stat i,[data-theme="dark"] .toplist .t small,[data-theme="dark"] .cnt,[data-theme="dark"] .next .p{color:#8fa8c0}
+  [data-theme="dark"] .help code{background:#122234;border-color:#2a445e;color:#cfe6ff}
+  [data-theme="dark"] .recent button,[data-theme="dark"] .random{background:#122234;border-color:#2a445e;color:#a9c8e3}
+  [data-theme="dark"] .find input,[data-theme="dark"] .tools input,[data-theme="dark"] .tools select{background:#0c1724;border-color:#2a445e;color:#e6f0fb}
+  [data-theme="dark"] .find input:focus,[data-theme="dark"] .tools input:focus,[data-theme="dark"] .tools select:focus{border-color:#4f9bd0;box-shadow:0 0 0 3px rgba(79,155,208,.18)}
+  [data-theme="dark"] .stat,[data-theme="dark"] .progress-card{background:linear-gradient(180deg,#122234,#0f1b2a);border-color:#2a445e}
+  [data-theme="dark"] .stat b,[data-theme="dark"] .progress-head b,[data-theme="dark"] .toplist .rating{color:#dcecff}
+  [data-theme="dark"] .track{background:#0c1724;border-color:#22364a}
+  [data-theme="dark"] .card{background:#0f1b2a;border-color:#2a4a6b;box-shadow:0 3px 14px rgba(0,0,0,.35)}
+  [data-theme="dark"] .card h2{background-image:linear-gradient(180deg,#1b3c5a,#17324b 62%,#122a40);color:#cfe6ff;text-shadow:none;border-bottom-color:#2a4a6b}
+  [data-theme="dark"] .card h2 span{color:#a9c8e3}
+  [data-theme="dark"] .tools{background:#0d1a29;border-color:#22364a}
+  [data-theme="dark"] .chip{background:#0d1a29;border-color:#2a445e;color:#a9c8e3}
+  [data-theme="dark"] .chip:hover{background:#13263a}
+  [data-theme="dark"] .chip.on{background:#88ddff;border-color:#88ddff;color:#06263d}
+  [data-theme="dark"] .modes,.topmodes{background:#0d1a29;border-color:#2a445e}
+  [data-theme="dark"] .mode{color:#a9c8e3}
+  [data-theme="dark"] .mode:hover{background:#13263a}
+  [data-theme="dark"] .mode.on{background:#88ddff;color:#06263d}
+  [data-theme="dark"] li{border-color:#1c2d40}
+  [data-theme="dark"] li:nth-child(even){background:#122234}
+  [data-theme="dark"] li:hover{background:#16293f;box-shadow:inset 3px 0 0 #2f8fd0}
+  [data-theme="dark"] li:target,[data-theme="dark"] li.flash{background:#3a2f12;box-shadow:inset 4px 0 0 #d97706;animation:none}
+  [data-theme="dark"] .t{color:#e6f0fb}
+  [data-theme="dark"] .t a:hover{color:#88ddff}
+  [data-theme="dark"] .bar{background:#0c1724;border-color:#22364a}
+  [data-theme="dark"] .cp{color:#6d8aa6}
+  [data-theme="dark"] .cp:hover{background:#1a3049;color:#88ddff}
+  [data-theme="dark"] .none{color:#8fa8c0}
+  [data-theme="dark"] .more{background:#0d1a29;border-color:#22364a}
+  [data-theme="dark"] .more button{background:#122234;border-color:#2a445e;color:#cfe6ff}
+  [data-theme="dark"] .more button:hover{background:#16293f}
+  [data-theme="dark"] .chart-row{color:#8fa8c0}
+  [data-theme="dark"] .chart-row .cb{background:#0c1724;border-color:#22364a}
+  [data-theme="dark"] .chart-row b{color:#dcecff}
+  [data-theme="dark"] .foot{background:#0c1724;border-color:#1c2d40;color:#7c93ab}
+  [data-theme="dark"] .foot a{color:#88ddff}
+  [data-theme="dark"] .share button{background:#122234;border-color:#2a445e;color:#cfe6ff}
+  [data-theme="dark"] .share button:hover{background:#16293f}
+  [data-theme="dark"] .share a{color:#88ddff}
+  [data-theme="dark"] .msg{color:#ff9b9b}
+  [data-theme="dark"] .msg.info{color:#8fa8c0}
+  [data-theme="dark"] .skeleton i{background:linear-gradient(90deg,#13263a 25%,#1a3049 50%,#13263a 75%);background-size:200% 100%}
+  [data-theme="dark"] .top{background:#122234;border-color:#2a445e;color:#cfe6ff}
+  [data-theme="dark"] .ring-bg{stroke:#24405c}
+  [data-theme="dark"] mark{background:#7a5a00;color:#ffe9a8}
+  [data-theme="dark"] .badge{background:linear-gradient(180deg,#15293d,#122234);border-color:#2a445e;color:#cfe6ff}
+  [data-theme="dark"] .theme-btn{color:#cfe6ff;border-color:rgba(255,255,255,.25)}
+  [data-theme="dark"] .find button{box-shadow:0 2px 0 rgba(0,0,0,.3)}
+  [data-theme="dark"] .progress-head span{color:#8fa8c0}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="topbar">
     <span><b>acmu.ru</b> · журнал решений</span>
-    <span class="r" id="upd">база загружается…</span>
+    <nav class="topnav" id="topnav">
+      <a href="#" data-view="profile" class="on">Профиль</a>
+      <a href="#tasks" data-view="tasks">Задачи</a>
+      <a href="#top" data-view="top">Топ</a>
+    </nav>
+    <span class="r"><span id="upd">база загружается…</span><button class="theme-btn" id="themeBtn" type="button" title="Сменить тему" aria-label="Сменить тему">🌙</button></span>
   </div>
 
+  <div id="viewProfile">
   <div class="hero">
     <div class="hero-top">
       <div class="avatar-wrap" id="avatarWrap" hidden>
@@ -409,6 +530,8 @@
       <a id="acmuLink" href="#" target="_blank" rel="noopener noreferrer">acmu.ru ↗</a>
     </div>
 
+    <div class="badges" id="badges" hidden></div>
+
     <section class="card" id="chartCard" hidden>
       <h2>По сложности <span id="chartInfo">решённые задачи</span></h2>
       <div class="chart" id="chart"></div>
@@ -453,6 +576,74 @@
     <div class="skeleton" id="loading" hidden><i></i><i></i><i></i><i></i></div>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
   </div>
+  </div><!-- /viewProfile -->
+
+  <section class="view" id="viewTasks" hidden>
+    <div class="hero">
+      <h1>Все задачи acmu.ru</h1>
+      <div class="sub" id="tasksSub">Каталог задач: сложность и популярность</div>
+    </div>
+    <div class="content">
+      <div class="stats">
+        <div class="stat"><b id="t1">—</b><i>задач</i></div>
+        <div class="stat"><b id="t2">—</b><i>средняя сложность</i></div>
+        <div class="stat"><b id="t3">—</b><i>решений всего</i></div>
+        <div class="stat"><b id="t4">—</b><i>активных профилей</i></div>
+      </div>
+      <section class="card">
+        <h2>Каталог <span id="tasksCount"></span></h2>
+        <div class="tools">
+          <input id="tq" placeholder="Поиск по названию или номеру" aria-label="Поиск по задачам">
+          <select id="tsort" aria-label="Сортировка задач">
+            <option value="pct-desc">сложность ↓</option>
+            <option value="pct-asc">сложность ↑</option>
+            <option value="pop">популярность</option>
+            <option value="id">по номеру</option>
+            <option value="name">по названию</option>
+          </select>
+        </div>
+        <div class="tools" style="padding-top:0;border-top:0">
+          <div class="chips" id="tchips">
+            <button type="button" class="chip on" data-diff="all">все</button>
+            <button type="button" class="chip" data-diff="easy">лёгкие &lt;34%</button>
+            <button type="button" class="chip" data-diff="mid">средние 34–66%</button>
+            <button type="button" class="chip" data-diff="hard">сложные 67%+</button>
+          </div>
+          <span id="tfound" style="font-size:12px;color:var(--muted);align-self:center"></span>
+        </div>
+        <ul id="tasksList"></ul>
+        <div class="none" id="tasksEmpty" hidden>Ничего не найдено.</div>
+        <div class="more" id="tasksMore" hidden><button type="button" id="tasksMoreBtn">Показать ещё</button></div>
+      </section>
+      <div class="skeleton" id="tasksLoading" hidden><i></i><i></i><i></i></div>
+      <div class="msg" id="tasksMsg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="view" id="viewTop" hidden>
+    <div class="hero">
+      <h1>Топ acmu.ru</h1>
+      <div class="sub" id="topSub">Лучшие по задачам, рейтингу и сложности</div>
+    </div>
+    <div class="content">
+      <div class="tools">
+        <input id="usearch" placeholder="Найти человека по имени или ID" aria-label="Поиск человека">
+      </div>
+      <div class="topmodes">
+        <div class="modes" id="topModes">
+          <button type="button" class="mode on" data-top="byTasks">по задачам</button>
+          <button type="button" class="mode" data-top="byRating">по рейтингу</button>
+          <button type="button" class="mode" data-top="byHard">по сложным</button>
+        </div>
+      </div>
+      <section class="card">
+        <h2 id="topTitle">Топ-100 <span>по числу задач</span></h2>
+        <ol class="toplist" id="topList"></ol>
+      </section>
+      <div class="skeleton" id="topLoading" hidden><i></i><i></i><i></i></div>
+      <div class="msg" id="topMsg"></div>
+    </div>
+  </section>
 
   <div class="foot">Данные: <a href="https://acmu.ru/" target="_blank" rel="noopener noreferrer">acmu.ru</a> · страница только для чтения · <span id="meta"></span></div>
 </div>
@@ -463,7 +654,10 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var profile = null, tasks = null, catalogIds = null, currentId = null;
+  var meta = null, taskStats = null, topData = null, currentView = "profile", topMode = "byTasks";
+  var usersIndex = null, searchTimer = null;
   var state = { q: "", sort: "pct-desc", diff: "all", limit: 120, mode: "solved" };
+  var tstate = { q: "", sort: "pct-desc", diff: "all", limit: 100 };
   var LS_ID = "acmu_last_id";
   var PAGE = 120;
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -519,6 +713,27 @@
     return many;
   }
 
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(mode) {
+    if (mode === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    var b = $("themeBtn");
+    if (b) {
+      b.textContent = mode === "dark" ? "☀️" : "🌙";
+      b.title = mode === "dark" ? "Светлая тема" : "Тёмная тема";
+    }
+    if (profile) renderRing((profile.solved || []).length);
+  }
+
+  function toggleTheme() {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    try { localStorage.setItem("acmu_theme", next); } catch (e) {}
+    applyTheme(next);
+  }
+
   function setMsg(text, info) {
     var m = $("msg");
     m.textContent = text || "";
@@ -560,7 +775,9 @@
     var pct = total ? Math.min(1, done / total) : 0;
     var ring = $("ring");
     var offset = (289 * (1 - pct)).toFixed(1);
-    ring.style.stroke = pct >= 1 ? "#15803d" : pct >= 0.5 ? "#2f8fd0" : "#2f6ea8";
+    var dark = currentTheme() === "dark";
+    ring.style.stroke = pct >= 1 ? "#39b26b"
+      : (pct >= 0.5 ? (dark ? "#88ddff" : "#2f8fd0") : (dark ? "#5fb6dc" : "#2f6ea8"));
     $("avatarWrap").title = total ? ("Решено " + done + " из " + total + " задач — " + Math.round(pct * 100) + "%") : "";
     if (reduceMotion) { ring.style.strokeDashoffset = offset; return; }
     requestAnimationFrame(function () {
@@ -638,7 +855,7 @@
     renderProgress(solved);
     renderChart(solved);
     renderNext(solved);
-    renderChips(solved);
+    renderBadges(solved);
 
     $("count").textContent = currentSet().length + " шт.";
     state.limit = PAGE;
@@ -974,7 +1191,9 @@
       $("go").disabled = false;
       render();
       setUrl(id);
-      document.title = (profile.name || ("ID " + id)) + " — задачи acmu.ru";
+      if (currentView === "profile") {
+        document.title = (profile.name || ("ID " + id)) + " — задачи acmu.ru";
+      }
       if (opts && opts.hash) highlightHash();
     } catch (e) {
       $("loading").hidden = true;
@@ -997,6 +1216,318 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
     toast("CSV скачан");
+  }
+
+  function renderBadges(solved) {
+    var box = $("badges");
+    box.textContent = "";
+    var total = catalogIds ? catalogIds.length : 0;
+    var hard = 0;
+    solved.forEach(function (t) { if (taskPct(t) >= 67) hard++; });
+    var badges = [];
+    if (profile.place) {
+      if (profile.place <= 3) badges.push("🥇 Топ-3");
+      else if (profile.place <= 10) badges.push("🏅 Топ-10");
+      else if (profile.place <= 100) badges.push("⭐ Топ-100");
+    }
+    if (solved.length >= 500) badges.push("🚀 500 задач");
+    else if (solved.length >= 100) badges.push("💯 100 задач");
+    if (hard >= 20) badges.push("🔥 20 сложных");
+    if (profile.rating >= 10000) badges.push("⚡ Рейтинг 10k");
+    if (total && solved.length >= total) badges.push("🏆 Все задачи");
+    else if (total && solved.length >= total * 0.5) badges.push("🌗 Половина базы");
+    box.hidden = badges.length === 0;
+    badges.forEach(function (text, i) {
+      var b = document.createElement("span");
+      b.className = "badge";
+      b.textContent = text;
+      b.style.animationDelay = (i * 60) + "ms";
+      box.appendChild(b);
+    });
+  }
+
+  async function loadMeta() {
+    if (meta) return meta;
+    try {
+      var r = await fetch("data/meta.json?v=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return null;
+      meta = await r.json();
+      var d = new Date(meta.updated);
+      var txt = isNaN(d) ? meta.updated : d.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+      $("upd").textContent = "обновлено " + txt;
+      $("meta").textContent = "в базе " + meta.users + " " + plural(meta.users, "профиль", "профиля", "профилей") +
+        ", " + meta.tasks + " " + plural(meta.tasks, "задача", "задачи", "задач");
+      renderCatalogMeta();
+      return meta;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function renderCatalogMeta() {
+    if (!meta) return;
+    var n = catalogIds ? catalogIds.length : (meta.tasks || 0);
+    var avg = 0;
+    if (catalogIds) {
+      var sum = 0;
+      catalogIds.forEach(function (t) { sum += taskPct(t); });
+      avg = catalogIds.length ? Math.round(sum / catalogIds.length) : 0;
+    }
+    $("t1").textContent = n;
+    $("t2").textContent = catalogIds ? avg + "%" : "—";
+    $("t3").textContent = meta.solvedTotal || "—";
+    $("t4").textContent = meta.active || "—";
+    $("tasksSub").textContent = n + " " + plural(n, "задача", "задачи", "задач") + " · база от " +
+      new Date(meta.updated).toLocaleDateString("ru-RU");
+  }
+
+  async function ensureCatalog() {
+    $("tasksLoading").hidden = false;
+    $("tasksMsg").textContent = "";
+    try {
+      await loadTasks();
+      if (!taskStats) {
+        var r = await fetch("data/task-stats.json?v=" + Date.now(), { cache: "no-store" });
+        if (r.ok) taskStats = await r.json();
+      }
+      $("tasksLoading").hidden = true;
+      renderCatalogMeta();
+      renderCatalog();
+    } catch (e) {
+      $("tasksLoading").hidden = true;
+      $("tasksMsg").textContent = "Не удалось загрузить каталог. Проверь интернет.";
+    }
+  }
+
+  function renderCatalog() {
+    if (!tasks || !catalogIds) return;
+    var q = tstate.q.toLowerCase();
+    var rows = catalogIds.map(function (t) {
+      return {
+        id: t,
+        title: (tasks[t] && tasks[t][0]) || ("Задача " + t),
+        pct: taskPct(t),
+        n: (taskStats && taskStats[t]) || 0
+      };
+    });
+    if (q) {
+      rows = rows.filter(function (r) {
+        return String(r.id).indexOf(q) >= 0 || r.title.toLowerCase().indexOf(q) >= 0;
+      });
+    }
+    if (tstate.diff !== "all") {
+      rows = rows.filter(function (r) {
+        if (tstate.diff === "easy") return r.pct < 34;
+        if (tstate.diff === "mid") return r.pct >= 34 && r.pct < 67;
+        return r.pct >= 67;
+      });
+    }
+    rows.sort(function (a, b) {
+      if (tstate.sort === "id") return a.id - b.id;
+      if (tstate.sort === "name") return a.title.localeCompare(b.title, "ru");
+      if (tstate.sort === "pct-asc") return (a.pct - b.pct) || (a.id - b.id);
+      if (tstate.sort === "pop") return (b.n - a.n) || (b.pct - a.pct);
+      return (b.pct - a.pct) || (a.id - b.id);
+    });
+
+    var shown = rows.slice(0, tstate.limit);
+    var list = $("tasksList");
+    list.textContent = "";
+    var frag = document.createDocumentFragment();
+
+    shown.forEach(function (r, idx) {
+      var li = document.createElement("li");
+      if (!reduceMotion && idx < 20) {
+        li.classList.add("row-in");
+        li.style.animationDelay = (idx * 20) + "ms";
+      }
+      var t = document.createElement("span");
+      t.className = "t";
+      var num = document.createElement("span");
+      num.className = "num";
+      num.textContent = "№" + r.id;
+      var a = document.createElement("a");
+      a.href = "https://acmu.ru/?main=task&id_task=" + r.id;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = r.title;
+      t.appendChild(num);
+      t.appendChild(a);
+
+      var bar = document.createElement("span");
+      bar.className = "bar";
+      var fill = document.createElement("i");
+      fill.style.width = r.pct + "%";
+      fill.style.background = pctHex(r.pct);
+      bar.appendChild(fill);
+
+      var b = document.createElement("b");
+      b.style.color = pctHex(r.pct);
+      b.textContent = r.pct + "%";
+
+      var cnt = document.createElement("span");
+      cnt.className = "cnt";
+      cnt.textContent = r.n ? r.n + " чел." : "—";
+
+      li.appendChild(t); li.appendChild(bar); li.appendChild(b); li.appendChild(cnt);
+      frag.appendChild(li);
+    });
+
+    list.appendChild(frag);
+    $("tasksCount").textContent = catalogIds.length + " шт.";
+    $("tfound").textContent = rows.length === catalogIds.length ? "" : "найдено: " + rows.length;
+    $("tasksEmpty").hidden = rows.length > 0;
+    $("tasksMore").hidden = rows.length <= shown.length;
+    $("tasksMoreBtn").textContent = "Показать ещё (" + (rows.length - shown.length) + ")";
+  }
+
+  async function ensureTop() {
+    $("topLoading").hidden = false;
+    $("topMsg").textContent = "";
+    try {
+      if (!topData) {
+        var r = await fetch("data/top.json?v=" + Date.now(), { cache: "no-store" });
+        if (!r.ok) throw new Error("top");
+        topData = await r.json();
+      }
+      $("topLoading").hidden = true;
+      renderTop(topMode);
+    } catch (e) {
+      $("topLoading").hidden = true;
+      $("topMsg").textContent = "Не удалось загрузить топ. Проверь интернет.";
+    }
+  }
+
+  function renderTop(mode) {
+    if (!topData) return;
+    topMode = mode;
+    var titles = {
+      byTasks: "по числу задач",
+      byRating: "по рейтингу",
+      byHard: "по сложным задачам"
+    };
+    $("topTitle").innerHTML = "Топ-100 <span>" + titles[mode] + "</span>";
+    var list = $("topList");
+    list.textContent = "";
+    var rows = topData[mode] || [];
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (u, i) {
+      var li = document.createElement("li");
+      var rank = document.createElement("span");
+      rank.className = "rank";
+      rank.textContent = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (i + 1);
+
+      var t = document.createElement("span");
+      t.className = "t";
+      var a = document.createElement("a");
+      a.href = "?id=" + encodeURIComponent(u.id);
+      a.textContent = u.name;
+      var small = document.createElement("small");
+      small.textContent = "ID " + u.id + " · " + u.n + " " + plural(u.n, "задача", "задачи", "задач") +
+        " · " + u.hard + " " + plural(u.hard, "сложная", "сложные", "сложных") +
+        " · место " + u.place;
+      t.appendChild(a);
+      t.appendChild(small);
+
+      var val = document.createElement("b");
+      val.className = "rating";
+      val.textContent = mode === "byRating" ? u.rating : (mode === "byHard" ? u.hard : u.n);
+
+      li.appendChild(rank); li.appendChild(t); li.appendChild(val);
+      frag.appendChild(li);
+    });
+    list.appendChild(frag);
+  }
+
+  async function ensureUsers() {
+    if (usersIndex) return usersIndex;
+    var r = await fetch("data/users.json?v=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("users");
+    usersIndex = await r.json();
+    return usersIndex;
+  }
+
+  function renderSearch(q) {
+    q = (q || "").trim().toLowerCase();
+    var titles = { byTasks: "по числу задач", byRating: "по рейтингу", byHard: "по сложным задачам" };
+    if (q.length < 2) {
+      $("topTitle").innerHTML = "Топ-100 <span>" + titles[topMode] + "</span>";
+      if (topData) renderTop(topMode);
+      return;
+    }
+    var list = $("topList");
+    list.textContent = "";
+    var wait = document.createElement("li");
+    wait.className = "none";
+    wait.textContent = "Ищу…";
+    list.appendChild(wait);
+    $("topTitle").innerHTML = "Поиск <span>по имени или ID</span>";
+
+    ensureUsers().then(function (index) {
+      var found = [];
+      for (var i = 0; i < index.length && found.length < 50; i++) {
+        var u = index[i];
+        if (String(u[0]).indexOf(q) === 0 || String(u[1]).toLowerCase().indexOf(q) >= 0) {
+          found.push(u);
+        }
+      }
+      list.textContent = "";
+      var frag = document.createDocumentFragment();
+      found.forEach(function (u, i) {
+        var li = document.createElement("li");
+        var rank = document.createElement("span");
+        rank.className = "rank";
+        rank.textContent = i + 1;
+        var t = document.createElement("span");
+        t.className = "t";
+        var a = document.createElement("a");
+        a.href = "?id=" + encodeURIComponent(u[0]);
+        a.textContent = u[1];
+        var small = document.createElement("small");
+        small.textContent = "ID " + u[0] + " · " + u[2] + " " + plural(u[2], "задача", "задачи", "задач") +
+          " · место " + u[3];
+        t.appendChild(a);
+        t.appendChild(small);
+        var val = document.createElement("b");
+        val.className = "rating";
+        val.textContent = u[2];
+        li.appendChild(rank); li.appendChild(t); li.appendChild(val);
+        frag.appendChild(li);
+      });
+      list.appendChild(frag);
+      if (!found.length) {
+        var none = document.createElement("li");
+        none.className = "none";
+        none.textContent = "Никого не нашли. Проверь имя или ID.";
+        list.appendChild(none);
+      }
+    }).catch(function () {
+      $("topMsg").textContent = "Не удалось загрузить список людей.";
+    });
+  }
+
+  function setView(view) {
+    currentView = view;
+    $("viewProfile").hidden = view !== "profile";
+    $("viewTasks").hidden = view !== "tasks";
+    $("viewTop").hidden = view !== "top";
+    var links = document.querySelectorAll("#topnav a");
+    Array.prototype.forEach.call(links, function (a) {
+      a.classList.toggle("on", a.getAttribute("data-view") === view);
+    });
+    if (view === "tasks") { document.title = "Все задачи acmu.ru"; ensureCatalog(); }
+    else if (view === "top") { document.title = "Топ acmu.ru"; ensureTop(); }
+    else if (profile) document.title = (profile.name || ("ID " + profile.id)) + " — задачи acmu.ru";
+    else document.title = "Задачи acmu.ru по ID";
+    if (!reduceMotion) window.scrollTo({ top: 0, behavior: "smooth" });
+    else window.scrollTo(0, 0);
+  }
+
+  function route() {
+    var h = (location.hash || "").replace(/^#/, "");
+    var view = h === "tasks" ? "tasks" : (h === "top" ? "top" : "profile");
+    if (view === currentView) return;
+    setView(view);
   }
 
   // --- events
@@ -1030,6 +1561,51 @@
     var t = pool[Math.floor(Math.random() * pool.length)];
     window.open("https://acmu.ru/?main=task&id_task=" + t, "_blank", "noopener");
   });
+
+  $("themeBtn").addEventListener("click", toggleTheme);
+
+  $("tq").addEventListener("input", function () {
+    tstate.q = $("tq").value.trim();
+    tstate.limit = 100;
+    renderCatalog();
+  });
+  $("tsort").addEventListener("change", function () {
+    tstate.sort = $("tsort").value;
+    tstate.limit = 100;
+    renderCatalog();
+  });
+  $("tchips").addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".chip") : null;
+    if (!b) return;
+    tstate.diff = b.getAttribute("data-diff");
+    tstate.limit = 100;
+    Array.prototype.forEach.call(this.querySelectorAll(".chip"), function (c) {
+      c.classList.toggle("on", c === b);
+    });
+    renderCatalog();
+  });
+  $("tasksMoreBtn").addEventListener("click", function () {
+    tstate.limit += 100;
+    renderCatalog();
+  });
+  $("topModes").addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".mode") : null;
+    if (!b) return;
+    $("usearch").value = "";
+    clearTimeout(searchTimer);
+    Array.prototype.forEach.call(this.querySelectorAll(".mode"), function (c) {
+      c.classList.toggle("on", c === b);
+    });
+    renderTop(b.getAttribute("data-top"));
+  });
+
+  $("usearch").addEventListener("input", function () {
+    var val = this.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { renderSearch(val); }, 220);
+  });
+
+  window.addEventListener("hashchange", route);
   $("chips").addEventListener("click", function (ev) {
     var b = ev.target.closest ? ev.target.closest(".chip") : null;
     if (!b) return;
@@ -1092,17 +1668,9 @@
   (async function init() {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     renderRecent();
-    try {
-      var m = await fetch("data/meta.json?v=" + Date.now(), { cache: "no-store" });
-      if (m.ok) {
-        var meta = await m.json();
-        var d = new Date(meta.updated);
-        var txt = isNaN(d) ? meta.updated : d.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
-        $("upd").textContent = "обновлено " + txt;
-        $("meta").textContent = "в базе " + meta.users + " " + plural(meta.users, "профиль", "профиля", "профилей") +
-          ", " + meta.tasks + " " + plural(meta.tasks, "задача", "задачи", "задач");
-      }
-    } catch (e) {}
+    applyTheme(currentTheme());
+    await loadMeta();
+    route();
 
     var params = new URLSearchParams(location.search);
     var id = params.get("id");
@@ -1116,7 +1684,7 @@
       window.addEventListener("load", function () {
         [0, 300, 900].forEach(function (t) { setTimeout(highlightHash, t); });
       });
-    } else {
+    } else if (currentView === "profile") {
       $("id").focus();
     }
   })();
