@@ -872,7 +872,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.textContent = x.name;
-      b.title = "ID " + x.id;
+      b.title = x.name + " · ID " + x.id;
       b.addEventListener("click", function () {
         $("id").value = x.id;
         show(x.id);
@@ -1804,6 +1804,12 @@
     setTimeout(function () { $("nsuggest").hidden = true; }, 160);
   });
 
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.closest || !ev.target.closest(".namefind")) {
+      $("nsuggest").hidden = true;
+    }
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll("#welcome [data-go]"), function (b) {
     b.addEventListener("click", function () {
       location.hash = "#" + b.getAttribute("data-go");
@@ -1878,9 +1884,9 @@
         sbtns[sugIdx].scrollIntoView({ block: "nearest" });
         return;
       }
-      if (sbtns.length && ev.key === "Enter" && sugIdx >= 0) {
+      if (sbtns.length && ev.key === "Enter") {
         ev.preventDefault();
-        sbtns[sugIdx].click();
+        sbtns[sugIdx >= 0 ? sugIdx : 0].click();
         return;
       }
     }
