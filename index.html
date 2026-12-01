@@ -65,19 +65,13 @@
   .topbar .r{color:#a9c8e3}
 
   .hero{
-    position:relative;overflow:hidden;
+    position:relative;
     padding:calc(var(--pad) + 4px) var(--pad) var(--pad);
-    background:radial-gradient(130% 170% at 105% -30%, #e8f6ff 0%, #ffffff 58%);
+    background:
+      radial-gradient(55% 95% at 100% 0%, rgba(136,221,255,.38), rgba(136,221,255,0) 70%),
+      radial-gradient(130% 170% at 105% -30%, #e8f6ff 0%, #ffffff 58%);
     border-bottom:3px double var(--navy);
   }
-  .hero::before{
-    content:"";position:absolute;width:min(420px,55vw);height:min(420px,55vw);border-radius:50%;
-    right:-90px;top:-210px;pointer-events:none;
-    background:radial-gradient(circle, rgba(136,221,255,.4), rgba(136,221,255,0) 70%);
-    animation:floaty 10s ease-in-out infinite;
-  }
-  .hero > *{position:relative;z-index:1}
-  @keyframes floaty{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,18px)}}
   .hero-top{display:flex;align-items:center;gap:14px;min-width:0}
   .avatar-wrap{
     position:relative;flex:0 0 auto;
@@ -127,7 +121,7 @@
   .help p{margin-top:6px;line-height:1.55;max-width:70ch}
   .help code{background:#eef4fd;border:1px solid #d5e2f4;border-radius:3px;padding:1px 4px;font-size:12px}
 
-  .namefind{position:relative;margin-top:8px;max-width:460px}
+  .namefind{position:relative;z-index:5;margin-top:8px;max-width:460px}
   .namefind input{
     width:100%;padding:9px 12px;font-size:14px;font-family:inherit;
     border:1px solid #cfe0f0;border-radius:6px;background:#fbfdff;color:var(--ink);outline:none;
@@ -142,7 +136,8 @@
     display:block;width:100%;text-align:left;padding:8px 11px;border:0;background:transparent;
     font:inherit;font-size:13px;color:var(--ink);cursor:pointer;
   }
-  .suggest button:hover,.suggest button:focus{background:#e4f0fd}
+  .suggest button:hover,.suggest button:focus,.suggest button.active{background:#e4f0fd}
+  .sug-none{padding:10px 12px;color:var(--muted);font-size:13px}
   .suggest small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
 
   .welcome{animation:rise .45s var(--ease) both}
@@ -457,7 +452,7 @@
   }
   [data-theme="dark"] .page{background:#0f1b2a;border-color:#24384d;box-shadow:0 18px 60px rgba(0,0,0,.55)}
   [data-theme="dark"] .topbar{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 1px,transparent 1px 7px),linear-gradient(180deg,#14283b,#0f1e2e 55%,#0b1724);border-bottom-color:#08131e}
-  [data-theme="dark"] .hero{background:radial-gradient(130% 170% at 105% -30%, #17324b 0%, #0f1b2a 58%);border-bottom-color:#2a4a6b}
+  [data-theme="dark"] .hero{background:radial-gradient(55% 95% at 100% 0%, rgba(47,110,168,.35), rgba(47,110,168,0) 70%),radial-gradient(130% 170% at 105% -30%, #17324b 0%, #0f1b2a 58%);border-bottom-color:#2a4a6b}
   [data-theme="dark"] h1{color:#cfe6ff;text-shadow:0 1px 0 #0b1622,0 2px 0 #0a121c}
   [data-theme="dark"] .sub,[data-theme="dark"] .help,[data-theme="dark"] .recent,[data-theme="dark"] .tm,[data-theme="dark"] .stat i,[data-theme="dark"] .toplist .t small,[data-theme="dark"] .cnt,[data-theme="dark"] .next .p{color:#8fa8c0}
   [data-theme="dark"] .help code{background:#122234;border-color:#2a445e;color:#cfe6ff}
@@ -512,7 +507,7 @@
   [data-theme="dark"] .namefind input{background:#0c1724;border-color:#2a445e;color:#e6f0fb}
   [data-theme="dark"] .suggest{background:#122234;border-color:#2a445e}
   [data-theme="dark"] .suggest button{color:#e6f0fb}
-  [data-theme="dark"] .suggest button:hover,[data-theme="dark"] .suggest button:focus{background:#1a3049}
+  [data-theme="dark"] .suggest button:hover,[data-theme="dark"] .suggest button:focus,[data-theme="dark"] .suggest button.active{background:#1a3049}
   [data-theme="dark"] .welcome-card{background:radial-gradient(120% 180% at 0% 0%, #16324a 0%, #0f1b2a 60%);border-color:#2a4a6b}
   [data-theme="dark"] .welcome-card h2{color:#cfe6ff}
   [data-theme="dark"] .quick button{background:#122234;border-color:#2a445e;color:#cfe6ff}
@@ -551,11 +546,11 @@
       </div>
     </div>
     <form class="find" id="f" autocomplete="off">
-      <input id="id" inputmode="numeric" pattern="[0-9]*" placeholder="Например, 582621" aria-label="ID на acmu.ru">
+      <input id="id" inputmode="numeric" pattern="[0-9]*" spellcheck="false" placeholder="Например, 582621" aria-label="ID на acmu.ru">
       <button type="submit" id="go">Показать</button>
     </form>
     <div class="namefind">
-      <input id="nsearch" placeholder="…или найди по имени" autocomplete="off" aria-label="Поиск по имени" role="combobox" aria-expanded="false" aria-controls="nsuggest">
+      <input id="nsearch" placeholder="…или найди по имени" autocomplete="off" spellcheck="false" aria-label="Поиск по имени" role="combobox" aria-expanded="false" aria-controls="nsuggest">
       <div class="suggest" id="nsuggest" hidden></div>
     </div>
     <details class="help">
@@ -618,7 +613,7 @@
         </div>
       </div>
       <div class="tools">
-        <input id="q" placeholder="Поиск по названию или номеру" aria-label="Поиск">
+        <input id="q" placeholder="Поиск по названию или номеру" spellcheck="false" aria-label="Поиск">
         <select id="sort" aria-label="Сортировка">
           <option value="pct-desc">сложность ↓</option>
           <option value="pct-asc">сложность ↑</option>
@@ -660,7 +655,7 @@
       <section class="card">
         <h2>Каталог <span id="tasksCount"></span></h2>
         <div class="tools">
-          <input id="tq" placeholder="Поиск по названию или номеру" aria-label="Поиск по задачам">
+          <input id="tq" placeholder="Поиск по названию или номеру" spellcheck="false" aria-label="Поиск по задачам">
           <select id="tsort" aria-label="Сортировка задач">
             <option value="pct-desc">сложность ↓</option>
             <option value="pct-asc">сложность ↑</option>
@@ -695,7 +690,7 @@
     </div>
     <div class="content">
       <div class="tools">
-        <input id="usearch" placeholder="Найти человека по имени или ID" aria-label="Поиск человека">
+        <input id="usearch" placeholder="Найти человека по имени или ID" spellcheck="false" aria-label="Поиск человека">
       </div>
       <div class="topmodes">
         <div class="modes" id="topModes">
@@ -724,7 +719,7 @@
   var profile = null, tasks = null, catalogIds = null, currentId = null;
   var meta = null, taskStats = null, topData = null, currentView = "profile", topMode = "byTasks";
   var usersIndex = null, usersPromise = null, searchTimer = null;
-  var idsList = null, nTimer = null;
+  var idsList = null, nTimer = null, sugIdx = -1;
   var state = { q: "", sort: "pct-desc", diff: "all", limit: 120, mode: "solved" };
   var tstate = { q: "", sort: "pct-desc", diff: "all", limit: 100 };
   var LS_ID = "acmu_last_id";
@@ -1366,7 +1361,15 @@
     ensureUsers().then(function () {
       var found = findUsers(q, 8);
       box.textContent = "";
-      if (!found.length) { box.hidden = true; return; }
+      sugIdx = -1;
+      if (!found.length) {
+        var none = document.createElement("div");
+        none.className = "sug-none";
+        none.textContent = "Никого не нашли — проверь написание";
+        box.appendChild(none);
+        box.hidden = false;
+        return;
+      }
       found.forEach(function (u) {
         var b = document.createElement("button");
         b.type = "button";
@@ -1387,7 +1390,8 @@
     }).catch(function () { box.hidden = true; });
   }
 
-  function renderCatalogMeta() {    if (!meta) return;
+  function renderCatalogMeta() {
+    if (!meta) return;
     var n = catalogIds ? catalogIds.length : (meta.tasks || 0);
     var avg = 0;
     if (catalogIds) {
@@ -1862,6 +1866,24 @@
   $("topBtn").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
   document.addEventListener("keydown", function (ev) {
+    var sbox = $("nsuggest");
+    if (sbox && !sbox.hidden) {
+      var sbtns = sbox.querySelectorAll("button");
+      if (sbtns.length && (ev.key === "ArrowDown" || ev.key === "ArrowUp")) {
+        ev.preventDefault();
+        sugIdx = (sugIdx + (ev.key === "ArrowDown" ? 1 : -1) + sbtns.length) % sbtns.length;
+        Array.prototype.forEach.call(sbtns, function (b, i) {
+          b.classList.toggle("active", i === sugIdx);
+        });
+        sbtns[sugIdx].scrollIntoView({ block: "nearest" });
+        return;
+      }
+      if (sbtns.length && ev.key === "Enter" && sugIdx >= 0) {
+        ev.preventDefault();
+        sbtns[sugIdx].click();
+        return;
+      }
+    }
     var tag = document.activeElement && document.activeElement.tagName;
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag);
     if (ev.key === "/" && !typing) {
