@@ -27,7 +27,7 @@
     --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
     --pad:clamp(10px, 2.6vw, 20px);
     --gap:clamp(10px, 1.6vw, 14px);
-    --r:clamp(3px, .6vw, 6px);
+    --r:clamp(6px, .9vw, 10px);
     --shadow:0 18px 60px rgba(20,50,90,.16);
     --shadow-sm:0 3px 12px rgba(20,50,90,.08);
     --ease:cubic-bezier(.2,.8,.2,1);
@@ -35,7 +35,7 @@
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   body{
-    font-family:Tahoma,Verdana,"Segoe UI",sans-serif;color:var(--ink);line-height:1.45;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.45;
     background:
       radial-gradient(120% 55% at 50% 0%, #f8fcff 0%, transparent 62%),
       linear-gradient(#eaf1fa,#dde6f3) fixed;
@@ -47,7 +47,7 @@
   .page{
     width:100%;max-width:960px;margin:0 auto;
     min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
-    background:#fff;border:1px solid #c9d6e8;border-radius:var(--r);overflow:hidden;
+    background:#fff;border:1px solid #c9d6e8;border-radius:var(--r);
     box-shadow:var(--shadow);
     animation:pageIn .55s var(--ease) both;
   }
@@ -60,7 +60,11 @@
       repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 1px, transparent 1px 7px),
       linear-gradient(180deg, #2c547d, #1d3d5f 55%, #173149);
     border-bottom:1px solid #0e2437;
+    border-radius:var(--r) var(--r) 0 0;
+    position:sticky;top:0;z-index:60;
+    transition:box-shadow .2s ease;
   }
+  .topbar.scrolled{box-shadow:0 8px 24px rgba(10,25,40,.32)}
   .topbar b{color:#bfe6ff;letter-spacing:.12em}
   .topbar .r{color:#a9c8e3}
 
@@ -203,9 +207,17 @@
     transition:background .15s;
   }
   .theme-btn:hover{background:rgba(255,255,255,.12)}
+  .palette-btn{
+    margin-left:6px;padding:3px 7px;font-size:13px;line-height:1;cursor:pointer;
+    color:#d7e8f7;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:6px;
+    transition:background .15s;
+  }
+  .palette-btn:hover{background:rgba(255,255,255,.12)}
   .view[hidden]{display:none}
   #viewProfile, .view{display:flex;flex-direction:column;flex:1;min-width:0}
   #viewProfile[hidden]{display:none}
+  #viewProfile:not([hidden]), .view:not([hidden]){animation:viewIn .3s var(--ease) both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
   .topmodes{align-self:flex-start;padding:4px;border:1px solid #c3d6ea;border-radius:999px;background:#fff}
   .topmodes .modes{border:0}
@@ -272,10 +284,10 @@
   }
   @keyframes shimmer{to{transform:translateX(100%)}}
 
-  .card{border:1px solid var(--navy);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--shadow-sm)}
+  .card{border:1px solid #d7e2f0;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(20,50,90,.07)}
   .card h2{
     display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;
-    padding:7px 12px;border-bottom:1px solid var(--navy);
+    padding:7px 12px;border-bottom:1px solid #b9cfe6;
     color:var(--deep);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     font-size:clamp(11px, .35vw + 9px, 12.5px);
     background-image:linear-gradient(180deg, #cdeeff, var(--sky) 62%, #79cff2);
@@ -308,7 +320,7 @@
   ul{list-style:none}
   li{
     display:grid;
-    grid-template-columns:minmax(0,1fr) clamp(46px,7vw,86px) clamp(46px,5vw,60px) clamp(42px,4vw,58px);
+    grid-template-columns:minmax(0,1fr) clamp(46px,7vw,86px) clamp(46px,5vw,60px) clamp(62px,9vw,104px);
     align-items:center;gap:clamp(7px,1vw,12px);
     padding:9px clamp(10px,1.4vw,14px);
     border-bottom:1px solid #e4ecf7;
@@ -341,10 +353,15 @@
   @keyframes grow{from{width:0}}
   li b{font-size:clamp(12px, .3vw + 9px, 13px);text-align:right;font-variant-numeric:tabular-nums}
   .tm{
-    font-size:clamp(10.5px, .3vw + 8px, 11.5px);color:var(--muted);
-    text-align:right;font-variant-numeric:tabular-nums;
+    font-size:clamp(10px, .3vw + 7.5px, 11.5px);color:var(--muted);
+    text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;
   }
   .none{padding:14px clamp(10px,1.4vw,14px);color:var(--muted);font-size:13px}
+
+  .today-card{border-color:#2f8ea0}
+  .today-card h2{background-image:linear-gradient(180deg,#e3f7ff,#a9e6ff 62%,#8adaf8)}
+  .today-card h2 b{font-weight:700;letter-spacing:.08em}
+  .today-card .none{padding:13px clamp(10px,1.4vw,14px)}
   .more{padding:12px;text-align:center;border-top:1px solid #e4ecf7;background:#f7fbff}
   .more button{
     font-family:inherit;font-size:13px;padding:8px 16px;border-radius:5px;cursor:pointer;
@@ -359,6 +376,17 @@
   .chart-row .cb{height:14px;background:#e7effb;border:1px solid #d5e2f4;border-radius:4px;overflow:hidden}
   .chart-row .cb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#9fdcff,#2f8fd0);transition:width .8s var(--ease)}
   .chart-row b{text-align:right;color:#123a5e;font-variant-numeric:tabular-nums}
+
+  .heat-wrap{overflow-x:auto;padding:12px 12px 4px}
+  .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);gap:3px;width:max-content}
+  .heat i{width:12px;height:12px;border-radius:3px;background:#e7effb;border:1px solid #dbe7f5;transition:transform .1s ease}
+  .heat i:hover{transform:scale(1.35)}
+  .heat i.l1,.heat-legend i.l1{background:#b7e4c7;border-color:#a5d8b8}
+  .heat i.l2,.heat-legend i.l2{background:#74c69d;border-color:#5fb98d}
+  .heat i.l3,.heat-legend i.l3{background:#40916c;border-color:#348a63}
+  .heat i.l4,.heat-legend i.l4{background:#1b6b4a;border-color:#155c3e}
+  .heat-legend{display:flex;gap:5px;align-items:center;justify-content:flex-end;padding:0 12px 10px;font-size:11px;color:var(--muted)}
+  .heat-legend i{width:11px;height:11px;border-radius:2px;display:inline-block;background:#e7effb;border:1px solid #dbe7f5}
 
   .next{padding:4px 0}
   .next li{grid-template-columns:minmax(0,1fr) auto;padding:9px 14px}
@@ -376,6 +404,7 @@
     margin-top:auto;padding:14px var(--pad) calc(15px + env(safe-area-inset-bottom));
     text-align:center;font-size:clamp(10px, .25vw + 8px, 11px);color:#6b7f95;
     letter-spacing:.03em;border-top:1px solid var(--line);background:#f7fafd;
+    border-radius:0 0 var(--r) var(--r);
   }
   .foot a{color:#4a7ba6}
 
@@ -406,9 +435,41 @@
   .top.show{opacity:1;pointer-events:auto;transform:scale(1)}
   .top:hover{background:#eef6ff}
 
+  .bottomnav{display:none}
+
+  .palette{position:fixed;inset:0;z-index:200;background:rgba(8,18,30,.55);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+  .palette[hidden]{display:none}
+  .palette-box{width:100%;max-width:620px;background:#fff;border:1px solid #c9d6e8;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;animation:paletteIn .18s var(--ease)}
+  @keyframes paletteIn{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
+  .palette-box input{width:100%;padding:15px 18px;font:inherit;font-size:16px;border:0;border-bottom:1px solid #e4ecf7;outline:none;background:transparent;color:var(--ink)}
+  .palette-list{max-height:52vh;overflow:auto}
+  .palette-item{display:flex;gap:10px;align-items:center;width:100%;padding:10px 16px;border:0;background:transparent;text-align:left;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+  .palette-item .pi{flex:0 0 auto;width:24px;text-align:center;font-size:16px}
+  .palette-item small{display:block;color:var(--muted);font-size:11.5px}
+  .palette-item:hover,.palette-item.active{background:#e8f3ff}
+  .palette-hint{padding:8px 16px;border-top:1px solid #e4ecf7;font-size:11px;color:var(--muted);text-align:right}
+  .palette-empty{padding:16px;color:var(--muted);font-size:13px}
+  .palette-sec{padding:9px 16px 2px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
   @media (max-width:640px){
     body{padding:0}
-    .page{border:0;border-radius:0;box-shadow:none}
+    .page{border:0;border-radius:0;box-shadow:none;padding-bottom:68px}
+    .topbar{border-radius:0}
+    .foot{border-radius:0}
+    .topnav{display:none}
+    .bottomnav{
+      position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;
+      background:rgba(15,27,42,.97);border-top:1px solid rgba(136,221,255,.18);
+      padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+      backdrop-filter:blur(8px);
+    }
+    .bottomnav a{
+      flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+      text-decoration:none;color:#8fa8c0;font-size:10.5px;padding:4px 0;border-radius:8px;
+    }
+    .bottomnav a span{font-size:17px;line-height:1}
+    .bottomnav a.on{color:#88ddff;background:rgba(136,221,255,.1)}
+    .top{bottom:calc(76px + env(safe-area-inset-bottom))}
     .stats{grid-template-columns:repeat(2, minmax(0,1fr))}
     li{
       grid-template-columns:minmax(0,1fr) auto auto;
@@ -489,6 +550,11 @@
   [data-theme="dark"] .chart-row{color:#8fa8c0}
   [data-theme="dark"] .chart-row .cb{background:#0c1724;border-color:#22364a}
   [data-theme="dark"] .chart-row b{color:#dcecff}
+  [data-theme="dark"] .heat i,[data-theme="dark"] .heat-legend i{background:#122234;border-color:#22364a}
+  [data-theme="dark"] .heat i.l1,[data-theme="dark"] .heat-legend i.l1{background:#1f5138;border-color:#2a6a4a}
+  [data-theme="dark"] .heat i.l2,[data-theme="dark"] .heat-legend i.l2{background:#2f7d54;border-color:#3a8f62}
+  [data-theme="dark"] .heat i.l3,[data-theme="dark"] .heat-legend i.l3{background:#3f9a68;border-color:#4aab76}
+  [data-theme="dark"] .heat i.l4,[data-theme="dark"] .heat-legend i.l4{background:#5fc48c;border-color:#6fd49b}
   [data-theme="dark"] .foot{background:#0c1724;border-color:#1c2d40;color:#7c93ab}
   [data-theme="dark"] .foot a{color:#88ddff}
   [data-theme="dark"] .share button{background:#122234;border-color:#2a445e;color:#cfe6ff}
@@ -516,6 +582,12 @@
   [data-theme="dark"] .ok{color:#39b26b}
   [data-theme="dark"] .toplist li.me{background:#16324a;box-shadow:inset 3px 0 0 #39b26b}
   [data-theme="dark"] :focus-visible{outline-color:#88ddff}
+  [data-theme="dark"] .palette-box{background:#0f1b2a;border-color:#2a4a6b}
+  [data-theme="dark"] .palette-box input{color:#e6f0fb;border-color:#22364a}
+  [data-theme="dark"] .palette-item{color:#e6f0fb}
+  [data-theme="dark"] .palette-item:hover,[data-theme="dark"] .palette-item.active{background:#16293f}
+  [data-theme="dark"] .palette-hint{border-color:#22364a;color:#8fa8c0}
+  [data-theme="dark"] .palette-btn{color:#cfe6ff;border-color:rgba(255,255,255,.25)}
 </style>
 </head>
 <body>
@@ -527,7 +599,7 @@
       <a href="#tasks" data-view="tasks">Задачи</a>
       <a href="#top" data-view="top">Топ</a>
     </nav>
-    <span class="r"><span id="upd">база загружается…</span><button class="theme-btn" id="themeBtn" type="button" title="Сменить тему" aria-label="Сменить тему">🌙</button></span>
+    <span class="r"><span id="upd">база загружается…</span><button class="palette-btn" id="paletteBtn" type="button" title="Поиск по сайту (Ctrl+K)" aria-label="Поиск по сайту">🔍</button><button class="theme-btn" id="themeBtn" type="button" title="Сменить тему" aria-label="Сменить тему">🌙</button></span>
   </div>
 
   <div id="viewProfile">
@@ -577,6 +649,7 @@
       <div class="stat"><b id="s2">0%</b><i>средняя сложность</i></div>
       <div class="stat"><b id="s3">0</b><i>сумма %</i></div>
       <div class="stat"><b id="s4">—</b><i id="s4i">место</i></div>
+      <div class="stat"><b id="s5">0</b><i>сегодня</i></div>
     </div>
 
     <div class="progress-card" id="progress" hidden>
@@ -584,9 +657,15 @@
       <div class="track"><i id="pgBar" style="width:0"></i></div>
     </div>
 
+    <section class="card today-card" id="todayCard" hidden>
+      <h2><b id="todayTitle">📅 Сделано сегодня</b> <span id="todayInfo"></span></h2>
+      <ul id="todayList"></ul>
+    </section>
+
     <div class="share" id="share" hidden>
       <button type="button" id="copyProfile">🔗 Ссылка на профиль</button>
       <button type="button" id="shareBtn">📤 Поделиться</button>
+      <button type="button" id="cardBtn">📸 Карточка</button>
       <button type="button" id="csvBtn">⬇️ CSV</button>
       <button type="button" id="refreshBtn">⟳ Обновить</button>
       <a id="acmuLink" href="#" target="_blank" rel="noopener noreferrer">acmu.ru ↗</a>
@@ -595,17 +674,23 @@
     <div class="badges" id="badges" hidden></div>
 
     <section class="card" id="chartCard" hidden>
-      <h2>По сложности <span id="chartInfo">решённые задачи</span></h2>
+      <h2>📊 По сложности <span id="chartInfo">решённые задачи</span></h2>
       <div class="chart" id="chart"></div>
     </section>
 
+    <section class="card" id="heatCard" hidden>
+      <h2>📈 Активность <span id="heatInfo"></span></h2>
+      <div class="heat-wrap"><div class="heat" id="heat"></div></div>
+      <div class="heat-legend"><span>меньше</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>больше</span></div>
+    </section>
+
     <section class="card" id="nextCard" hidden>
-      <h2>Что решить дальше <span>самые лёгкие из нерешённых <button class="random" id="randomBtn" type="button">🎲 случайная</button></span></h2>
+      <h2>🎯 Что решить дальше <span>самые лёгкие из нерешённых <button class="random" id="randomBtn" type="button">🎲 случайная</button></span></h2>
       <ul class="next" id="nextList"></ul>
     </section>
 
     <section class="card" id="listCard" hidden>
-      <h2><span id="listTitle">Решённые задачи</span><span id="count"></span></h2>
+      <h2><span id="listTitle">✅ Решённые задачи</span><span id="count"></span></h2>
       <div class="tools" style="padding-bottom:0;border-bottom:0">
         <div class="modes" id="modes">
           <button type="button" class="mode on" data-mode="solved">Решённые</button>
@@ -617,8 +702,17 @@
         <select id="sort" aria-label="Сортировка">
           <option value="pct-desc">сложность ↓</option>
           <option value="pct-asc">сложность ↑</option>
+          <option value="date-desc">дата ↓</option>
+          <option value="date-asc">дата ↑</option>
           <option value="id">по номеру</option>
           <option value="name">по названию</option>
+        </select>
+        <select id="period" aria-label="Период">
+          <option value="all">всё время</option>
+          <option value="today">сегодня</option>
+          <option value="yesterday">вчера</option>
+          <option value="week">7 дней</option>
+          <option value="month">30 дней</option>
         </select>
       </div>
       <div class="tools" style="padding-top:0;border-top:0">
@@ -653,7 +747,7 @@
         <div class="stat"><b id="t4">—</b><i>активных профилей</i></div>
       </div>
       <section class="card">
-        <h2>Каталог <span id="tasksCount"></span></h2>
+        <h2>📚 Каталог <span id="tasksCount"></span></h2>
         <div class="tools">
           <input id="tq" placeholder="Поиск по названию или номеру" spellcheck="false" aria-label="Поиск по задачам">
           <select id="tsort" aria-label="Сортировка задач">
@@ -697,10 +791,11 @@
           <button type="button" class="mode on" data-top="byTasks">по задачам</button>
           <button type="button" class="mode" data-top="byRating">по рейтингу</button>
           <button type="button" class="mode" data-top="byHard">по сложным</button>
+          <button type="button" class="mode" data-top="byToday">сегодня</button>
         </div>
       </div>
       <section class="card">
-        <h2 id="topTitle">Топ-100 <span>по числу задач</span></h2>
+        <h2 id="topTitle">🏆 Топ-100 <span>по числу задач</span></h2>
         <ol class="toplist" id="topList"></ol>
       </section>
       <div class="skeleton" id="topLoading" hidden><i></i><i></i><i></i></div>
@@ -712,6 +807,21 @@
 </div>
 <button class="top" id="topBtn" type="button" title="Наверх" aria-label="Наверх">↑</button>
 
+<nav class="bottomnav" id="bottomnav" aria-label="Разделы">
+  <a href="#" data-view="profile" class="on"><span>👤</span>Профиль</a>
+  <a href="#tasks" data-view="tasks"><span>📚</span>Задачи</a>
+  <a href="#top" data-view="top"><span>🏆</span>Топ</a>
+  <a href="#" id="bottomSearch"><span>🔍</span>Поиск</a>
+</nav>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
+    <input id="paletteInput" placeholder="Человек, задача или раздел…" autocomplete="off" spellcheck="false" aria-label="Поиск">
+    <div class="palette-list" id="paletteList"></div>
+    <div class="palette-hint">↑↓ выбрать · Enter открыть · Esc закрыть</div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -720,7 +830,9 @@
   var meta = null, taskStats = null, topData = null, currentView = "profile", topMode = "byTasks";
   var usersIndex = null, usersPromise = null, searchTimer = null;
   var idsList = null, nTimer = null, sugIdx = -1;
-  var state = { q: "", sort: "pct-desc", diff: "all", limit: 120, mode: "solved" };
+  var paletteIdx = -1, paletteItems = [];
+  var streakInfo = { cur: 0, longest: 0 };
+  var state = { q: "", sort: "pct-desc", diff: "all", limit: 120, mode: "solved", period: "all" };
   var tstate = { q: "", sort: "pct-desc", diff: "all", limit: 100 };
   var LS_ID = "acmu_last_id";
   var PAGE = 120;
@@ -798,6 +910,24 @@
     applyTheme(next);
   }
 
+  function loadPrefs() {
+    try {
+      var p = JSON.parse(localStorage.getItem("acmu_prefs") || "null");
+      if (!p) return;
+      if (p.mode === "solved" || p.mode === "unsolved") state.mode = p.mode;
+      if (p.sort) state.sort = p.sort;
+      if (p.period) state.period = p.period;
+    } catch (e) {}
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem("acmu_prefs", JSON.stringify({
+        mode: state.mode, sort: state.sort, period: state.period
+      }));
+    } catch (e) {}
+  }
+
   function setMsg(text, info) {
     var m = $("msg");
     m.textContent = text || "";
@@ -813,6 +943,37 @@
   function taskPct(tid) {
     var info = tasks && tasks[tid];
     return info ? (info[1] || 0) : 0;
+  }
+
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+  function keyOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function todayKey() { return keyOf(new Date()); }
+  function shiftKey(days) { var d = new Date(); d.setDate(d.getDate() + days); return keyOf(d); }
+
+  function dateOf(id) {
+    return (profile && profile.dates && profile.dates[id]) || "";
+  }
+
+  function dateShort(id) {
+    var iso = dateOf(id);
+    if (!iso) return "—";
+    var d = iso.slice(0, 10), t = iso.slice(11, 16);
+    if (d === todayKey()) return "сегодня " + t;
+    if (d === shiftKey(-1)) return "вчера " + t;
+    var p = d.split("-");
+    var s = p[2] + "." + p[1];
+    if (p[0] !== String(new Date().getFullYear())) s += "." + p[0].slice(2);
+    return s;
+  }
+
+  function inPeriod(iso, period) {
+    if (!iso) return false;
+    var d = iso.slice(0, 10);
+    if (period === "today") return d === todayKey();
+    if (period === "yesterday") return d === shiftKey(-1);
+    if (period === "week") return d >= shiftKey(-6);
+    if (period === "month") return d >= shiftKey(-29);
+    return true;
   }
 
   function solvedSet() { return (profile && profile.solved) || []; }
@@ -831,7 +992,10 @@
     Array.prototype.forEach.call(btns, function (b) {
       b.classList.toggle("on", b.getAttribute("data-mode") === state.mode);
     });
-    $("listTitle").textContent = state.mode === "unsolved" ? "Нерешённые задачи" : "Решённые задачи";
+    $("listTitle").textContent = state.mode === "unsolved" ? "🧩 Нерешённые задачи" : "✅ Решённые задачи";
+    $("period").disabled = state.mode === "unsolved";
+    $("sort").value = state.sort;
+    $("period").value = state.period;
   }
 
   function renderRing(done) {
@@ -902,6 +1066,8 @@
       $("s4").textContent = "—";
       $("s4i").textContent = "место";
     }
+    var todayN = solved.filter(function (id) { return dateOf(id).slice(0, 10) === todayKey(); }).length;
+    animateNumber($("s5"), todayN);
 
     var name = profile.name || ("ID " + profile.id);
     $("title").textContent = name;
@@ -918,6 +1084,8 @@
     try { localStorage.setItem(LS_ID, String(profile.id)); } catch (e) {}
 
     renderProgress(solved);
+    renderToday(solved);
+    renderHeat(solved);
     renderChart(solved);
     renderNext(solved);
     renderBadges(solved);
@@ -948,6 +1116,162 @@
       el.textContent = names[k] + " · " + map[k];
       el.title = tips[k];
     });
+  }
+
+  function renderHeat(solved) {
+    var card = $("heatCard");
+    var dates = (profile && profile.dates) || {};
+    if (!Object.keys(dates).length) { streakInfo = { cur: 0, longest: 0 }; card.hidden = true; return; }
+    card.hidden = false;
+
+    var counts = {};
+    Object.keys(dates).forEach(function (k) {
+      var d = dates[k].slice(0, 10);
+      counts[d] = (counts[d] || 0) + 1;
+    });
+
+    var end = new Date();
+    end.setHours(0, 0, 0, 0);
+    var start = new Date(end);
+    start.setDate(start.getDate() - 363);
+    var dow = (start.getDay() + 6) % 7; // Monday = 0
+    start.setDate(start.getDate() - dow);
+
+    var box = $("heat");
+    box.textContent = "";
+    var frag = document.createDocumentFragment();
+    var cells = [];
+    var cur = new Date(start);
+    var days = 0;
+
+    while (cur <= end) {
+      var key = keyOf(cur);
+      var n = counts[key] || 0;
+      var cell = document.createElement("i");
+      if (n) cell.className = "l" + (n === 1 ? 1 : n === 2 ? 2 : n <= 4 ? 3 : 4);
+      cell.title = key.split("-").reverse().join(".") + ": " +
+        (n ? n + " " + plural(n, "задача", "задачи", "задач") : "нет решений");
+      frag.appendChild(cell);
+      cells.push({ key: key, n: n });
+      if (n) days++;
+      cur.setDate(cur.getDate() + 1);
+    }
+
+    var longest = 0, run = 0, prev = null;
+    cells.forEach(function (c) {
+      if (c.n) {
+        if (prev && (new Date(c.key) - new Date(prev)) === 86400000) run++;
+        else run = 1;
+        if (run > longest) longest = run;
+        prev = c.key;
+      } else {
+        run = 0;
+        prev = null;
+      }
+    });
+
+    var curStreak = 0;
+    var d = new Date(end);
+    for (var i = 0; i < 400; i++) {
+      var k = keyOf(d);
+      if (counts[k]) {
+        curStreak++;
+        d.setDate(d.getDate() - 1);
+      } else if (i === 0) {
+        d.setDate(d.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    streakInfo = { cur: curStreak, longest: longest };
+
+    $("heatInfo").textContent = days + " " + plural(days, "день", "дня", "дней") +
+      " с решениями · серия " + curStreak + " · рекорд " + longest;
+    box.appendChild(frag);
+  }
+
+  function renderToday(solved) {    var card = $("todayCard");
+    var dates = (profile && profile.dates) || {};
+    if (!Object.keys(dates).length) { card.hidden = true; return; }
+    card.hidden = false;
+
+    var t = todayKey(), y = shiftKey(-1), w = shiftKey(-6);
+    var todayItems = [], yestN = 0, weekN = 0;
+    solved.forEach(function (id) {
+      var d = dateOf(id).slice(0, 10);
+      if (!d) return;
+      if (d === t) todayItems.push(id);
+      if (d === y) yestN++;
+      if (d >= w && d <= t) weekN++;
+    });
+
+    $("todayTitle").textContent = "📅 Сделано сегодня";
+    var list = $("todayList");
+    list.textContent = "";
+    var items = todayItems;
+    var info = todayItems.length + " сегодня · " + yestN + " вчера · " + weekN + " за 7 дней";
+
+    if (!items.length) {
+      var latest = "";
+      solved.forEach(function (id) {
+        var d = dateOf(id);
+        if (d > latest) latest = d;
+      });
+      if (latest) {
+        var day = latest.slice(0, 10);
+        items = solved.filter(function (id) { return dateOf(id).slice(0, 10) === day; });
+        $("todayTitle").textContent = "📅 Последние решения";
+        info = new Date(day).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) + " · " +
+          items.length + " " + plural(items.length, "задача", "задачи", "задач");
+      } else {
+        var none = document.createElement("li");
+        none.className = "none";
+        none.textContent = "Пока нет данных о датах решений.";
+        list.appendChild(none);
+        $("todayInfo").textContent = "";
+        return;
+      }
+    }
+
+    $("todayInfo").textContent = info;
+    items.sort(function (a, b) { return dateOf(b).localeCompare(dateOf(a)); });
+    var frag = document.createDocumentFragment();
+    items.forEach(function (id) {
+      var info = tasks && tasks[id];
+      var pct = info ? (info[1] || 0) : 0;
+      var li = document.createElement("li");
+      var tspan = document.createElement("span");
+      tspan.className = "t";
+      var num = document.createElement("span");
+      num.className = "num";
+      num.textContent = "№" + id;
+      var a = document.createElement("a");
+      a.href = "https://acmu.ru/?main=task&id_task=" + id;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = info ? info[0] : ("Задача " + id);
+      tspan.appendChild(num);
+      tspan.appendChild(a);
+
+      var bar = document.createElement("span");
+      bar.className = "bar";
+      var fill = document.createElement("i");
+      fill.style.width = pct + "%";
+      fill.style.background = pctHex(pct);
+      bar.appendChild(fill);
+
+      var b = document.createElement("b");
+      b.style.color = pctHex(pct);
+      b.textContent = pct + "%";
+
+      var tm = document.createElement("span");
+      tm.className = "tm";
+      tm.textContent = dateOf(id).slice(11, 16);
+
+      li.appendChild(tspan); li.appendChild(bar); li.appendChild(b); li.appendChild(tm);
+      frag.appendChild(li);
+    });
+    list.appendChild(frag);
   }
 
   function renderProgress(solved) {    var total = catalogIds ? catalogIds.length : 0;
@@ -1048,7 +1372,11 @@
     state.mode = mode;
     state.limit = PAGE;
     state.sort = mode === "unsolved" ? "pct-asc" : "pct-desc";
+    state.period = "all";
     $("sort").value = state.sort;
+    $("period").value = "all";
+    $("period").disabled = mode === "unsolved";
+    savePrefs();
     animateRows = true;
     syncModeButtons();
     if (profile) {
@@ -1076,9 +1404,19 @@
         return r.pct >= 67;
       });
     }
+    if (state.mode === "solved" && state.period !== "all") {
+      rows = rows.filter(function (r) { return inPeriod(dateOf(r.id), state.period); });
+    }
     rows.sort(function (a, b) {
       if (state.sort === "id") return a.id - b.id;
       if (state.sort === "name") return a.title.localeCompare(b.title, "ru");
+      if (state.sort === "date-desc" || state.sort === "date-asc") {
+        var da = dateOf(a.id), db = dateOf(b.id);
+        if (!da && !db) return a.id - b.id;
+        if (!da) return 1;
+        if (!db) return -1;
+        return state.sort === "date-desc" ? db.localeCompare(da) : da.localeCompare(db);
+      }
       if (state.sort === "pct-asc") return (a.pct - b.pct) || (a.id - b.id);
       return (b.pct - a.pct) || (a.id - b.id);
     });
@@ -1104,6 +1442,10 @@
 
       var t = document.createElement("span");
       t.className = "t";
+      var num = document.createElement("span");
+      num.className = "num";
+      num.textContent = "№" + r.id;
+      t.appendChild(num);
       var a = document.createElement("a");
       a.href = "https://acmu.ru/?main=task&id_task=" + r.id;
       a.target = "_blank";
@@ -1143,7 +1485,8 @@
 
       var tm = document.createElement("span");
       tm.className = "tm";
-      tm.textContent = "№" + r.id;
+      tm.textContent = dateShort(r.id);
+      tm.title = dateOf(r.id) ? dateOf(r.id).replace("T", " ") : "дата неизвестна";
 
       li.appendChild(t); li.appendChild(bar); li.appendChild(b); li.appendChild(tm);
       frag.appendChild(li);
@@ -1269,8 +1612,122 @@
     }
   }
 
-  function csv() {
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    var words = String(text).split(" ");
+    var lines = [], line = "";
+    words.forEach(function (w) {
+      var test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = w;
+      } else {
+        line = test;
+      }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function shareCard() {
     if (!profile) return;
+    var W = 1200, H = 630;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var ctx = c.getContext("2d");
+
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#0b1a2b");
+    g.addColorStop(0.55, "#12324f");
+    g.addColorStop(1, "#1d4f74");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    var rg = ctx.createRadialGradient(W * 0.85, -60, 0, W * 0.85, -60, 540);
+    rg.addColorStop(0, "rgba(136,221,255,.35)");
+    rg.addColorStop(1, "rgba(136,221,255,0)");
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = "#88ddff";
+    ctx.font = "700 22px Georgia, serif";
+    ctx.fillText("acmu.ru · журнал решений", 64, 76);
+
+    var name = profile.name || ("ID " + profile.id);
+    ctx.fillStyle = "#eaf6ff";
+    ctx.font = "700 52px Georgia, serif";
+    var lines = wrapText(ctx, name, 1070);
+    var y = 168;
+    lines.slice(0, 2).forEach(function (line) {
+      ctx.fillText(line, 64, y);
+      y += 60;
+    });
+
+    ctx.fillStyle = "#a9c8e3";
+    ctx.font = "400 23px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("ID " + profile.id + " · рейтинг " + (profile.rating || "—") + " · место " + (profile.place || "—"), 64, y + 12);
+
+    var solved = profile.solved || [];
+    var sum = 0;
+    solved.forEach(function (t) { sum += taskPct(t); });
+    var avg = solved.length ? Math.round(sum / solved.length) : 0;
+    var todayN = solved.filter(function (id) { return dateOf(id).slice(0, 10) === todayKey(); }).length;
+    var stats = [
+      [String(solved.length), "задач"],
+      [avg + "%", "средняя сложность"],
+      [String(profile.place || "—"), "место"],
+      [String(todayN), "сегодня"]
+    ];
+    stats.forEach(function (s, i) {
+      var x = 64 + i * 275;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 44px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText(s[0], x, 402);
+      ctx.fillStyle = "#8fb6d6";
+      ctx.font = "400 17px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText(s[1], x, 430);
+    });
+
+    var total = catalogIds ? catalogIds.length : 0;
+    var pct = total ? Math.min(1, solved.length / total) : 0;
+    ctx.fillStyle = "rgba(255,255,255,.15)";
+    roundRect(ctx, 64, 498, 1072, 14, 7);
+    ctx.fill();
+    var bg = ctx.createLinearGradient(64, 0, 64 + 1072 * pct, 0);
+    bg.addColorStop(0, "#39b26b");
+    bg.addColorStop(1, "#88ddff");
+    ctx.fillStyle = bg;
+    roundRect(ctx, 64, 498, Math.max(14, 1072 * pct), 14, 7);
+    ctx.fill();
+
+    ctx.fillStyle = "#cfe6ff";
+    ctx.font = "400 18px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("решено " + solved.length + " из " + total + " задач (" + Math.round(pct * 100) + "%)", 64, 548);
+    ctx.fillStyle = "#8fb6d6";
+    ctx.fillText("ttxerex.github.io/acmu-report", 64, 596);
+
+    c.toBlob(function (blob) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "acmu-" + profile.id + ".png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+      toast("Карточка сохранена");
+    }, "image/png");
+  }
+
+  function csv() {    if (!profile) return;
     var rows = filteredRows();
     var lines = ["Задача;Сложность,%;Ссылка"];
     rows.forEach(function (r) {
@@ -1301,6 +1758,9 @@
     else if (solved.length >= 100) badges.push("💯 100 задач");
     if (hard >= 20) badges.push("🔥 20 сложных");
     if (profile.rating >= 10000) badges.push("⚡ Рейтинг 10k");
+    if (streakInfo.longest >= 100) badges.push("💎 Серия 100 дней");
+    else if (streakInfo.longest >= 30) badges.push("🔥 Серия 30 дней");
+    else if (streakInfo.longest >= 7) badges.push("🔥 Серия 7 дней");
     if (total && solved.length >= total) badges.push("🏆 Все задачи");
     else if (total && solved.length >= total * 0.5) badges.push("🌗 Половина базы");
     box.hidden = badges.length === 0;
@@ -1541,15 +2001,24 @@
   function renderTop(mode) {
     if (!topData) return;
     topMode = mode;
+    var dayLabel = meta ? new Date(meta.updated).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : "сегодня";
     var titles = {
       byTasks: "по числу задач",
       byRating: "по рейтингу",
-      byHard: "по сложным задачам"
+      byHard: "по сложным задачам",
+      byToday: "за " + dayLabel
     };
     $("topTitle").innerHTML = "Топ-100 <span>" + titles[mode] + "</span>";
     var list = $("topList");
     list.textContent = "";
     var rows = topData[mode] || [];
+    if (!rows.length) {
+      var none = document.createElement("li");
+      none.className = "none";
+      none.textContent = mode === "byToday" ? "За этот день решений нет." : "Пока нет данных.";
+      list.appendChild(none);
+      return;
+    }
     var frag = document.createDocumentFragment();
     rows.forEach(function (u, i) {
       var li = document.createElement("li");
@@ -1563,9 +2032,14 @@
       a.href = "?id=" + encodeURIComponent(u.id);
       a.textContent = u.name;
       var small = document.createElement("small");
-      small.textContent = "ID " + u.id + " · " + u.n + " " + plural(u.n, "задача", "задачи", "задач") +
-        " · " + u.hard + " " + plural(u.hard, "сложная", "сложные", "сложных") +
-        " · место " + u.place;
+      if (mode === "byToday") {
+        small.textContent = "ID " + u.id + " · " + (u.today || 0) + " сегодня · " +
+          u.n + " " + plural(u.n, "задача", "задачи", "задач") + " · место " + u.place;
+      } else {
+        small.textContent = "ID " + u.id + " · " + u.n + " " + plural(u.n, "задача", "задачи", "задач") +
+          " · " + u.hard + " " + plural(u.hard, "сложная", "сложные", "сложных") +
+          " · место " + u.place;
+      }
       if (profile && String(u.id) === String(profile.id)) {
         li.classList.add("me");
         small.textContent += " · это ты";
@@ -1575,7 +2049,8 @@
 
       var val = document.createElement("b");
       val.className = "rating";
-      val.textContent = mode === "byRating" ? u.rating : (mode === "byHard" ? u.hard : u.n);
+      val.textContent = mode === "byRating" ? u.rating
+        : (mode === "byHard" ? u.hard : (mode === "byToday" ? (u.today || 0) : u.n));
 
       li.appendChild(rank); li.appendChild(t); li.appendChild(val);
       frag.appendChild(li);
@@ -1602,8 +2077,122 @@
     return usersPromise;
   }
 
-  function findUsers(q, limit) {
-    q = (q || "").trim().toLowerCase();
+  function openPalette() {
+    $("palette").hidden = false;
+    var input = $("paletteInput");
+    input.value = "";
+    input.focus();
+    renderPalette("");
+    ensureUsers().then(function () {
+      if (!$("palette").hidden) renderPalette(input.value);
+    }).catch(function () {});
+    if (!tasks) {
+      loadTasks().then(function () {
+        if (!$("palette").hidden) renderPalette(input.value);
+      }).catch(function () {});
+    }
+  }
+
+  function closePalette() {
+    $("palette").hidden = true;
+    paletteIdx = -1;
+  }
+
+  function renderPalette(q) {
+    var box = $("paletteList");
+    box.textContent = "";
+    paletteItems = [];
+    q = (q || "").trim();
+    var lower = q.toLowerCase();
+
+    var cmds = [
+      { type: "cmd", icon: "👤", label: "Профиль", sub: "вход по ID и поиск по имени", action: function () { closePalette(); location.hash = ""; if (!profile) $("id").focus(); } },
+      { type: "cmd", icon: "📚", label: "Все задачи", sub: "каталог задач", action: function () { closePalette(); location.hash = "#tasks"; } },
+      { type: "cmd", icon: "🏆", label: "Топ", sub: "топ-100 и поиск людей", action: function () { closePalette(); location.hash = "#top"; } },
+      { type: "cmd", icon: "🎲", label: "Случайный профиль", sub: "открыть случайного человека", action: function () { closePalette(); randomProfile(); } },
+      { type: "cmd", icon: "🌓", label: "Сменить тему", sub: "светлая / тёмная", action: function () { closePalette(); toggleTheme(); } }
+    ];
+    if (q) {
+      cmds = cmds.filter(function (c) { return c.label.toLowerCase().indexOf(lower) >= 0; });
+    }
+    paletteItems = cmds.slice(0, q ? 3 : 5);
+
+    if (q.length >= 2) {
+      if (usersIndex) {
+        findUsers(q, 5).forEach(function (u) {
+          paletteItems.push({
+            type: "user",
+            icon: "👤",
+            label: u[1],
+            sub: "ID " + u[0] + " · " + u[2] + " " + plural(u[2], "задача", "задачи", "задач"),
+            action: function () { closePalette(); $("id").value = u[0]; show(u[0]); }
+          });
+        });
+      }
+      if (tasks) {
+        var tq = q.toLowerCase();
+        var found = 0;
+        for (var i = 0; i < catalogIds.length && found < 5; i++) {
+          var tid = catalogIds[i];
+          var title = (tasks[tid] && tasks[tid][0]) || ("Задача " + tid);
+          if (String(tid).indexOf(tq) === 0 || title.toLowerCase().indexOf(tq) >= 0) {
+            found++;
+            (function (id, name) {
+              paletteItems.push({
+                type: "task",
+                icon: "🧩",
+                label: name,
+                sub: "№" + id + " · " + taskPct(id) + "%",
+                action: function () { closePalette(); window.open("https://acmu.ru/?main=task&id_task=" + id, "_blank", "noopener"); }
+              });
+            })(tid, title);
+          }
+        }
+      }
+    }
+
+    if (!paletteItems.length) {
+      var empty = document.createElement("div");
+      empty.className = "palette-empty";
+      empty.textContent = q ? "Ничего не нашли" : "Начни вводить имя, номер задачи или раздел";
+      box.appendChild(empty);
+      paletteIdx = -1;
+      return;
+    }
+
+    paletteIdx = 0;
+    var lastType = null;
+    var secNames = { cmd: "Разделы", user: "Люди", task: "Задачи" };
+    paletteItems.forEach(function (item, i) {
+      if (item.type !== lastType) {
+        var sec = document.createElement("div");
+        sec.className = "palette-sec";
+        sec.textContent = secNames[item.type] || "";
+        box.appendChild(sec);
+        lastType = item.type;
+      }
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "palette-item" + (i === 0 ? " active" : "");
+      var ic = document.createElement("span");
+      ic.className = "pi";
+      ic.textContent = item.icon;
+      var txt = document.createElement("span");
+      txt.textContent = item.label;
+      if (item.sub) {
+        var sm = document.createElement("small");
+        sm.textContent = item.sub;
+        txt.appendChild(sm);
+      }
+      b.appendChild(ic);
+      b.appendChild(txt);
+      b.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+      b.addEventListener("click", item.action);
+      box.appendChild(b);
+    });
+  }
+
+  function findUsers(q, limit) {    q = (q || "").trim().toLowerCase();
     if (q.length < 2 || !usersIndex) return [];
     function score(u) {
       var name = String(u[1]).toLowerCase();
@@ -1630,7 +2219,7 @@
 
   function renderSearch(q) {
     q = (q || "").trim().toLowerCase();
-    var titles = { byTasks: "по числу задач", byRating: "по рейтингу", byHard: "по сложным задачам" };
+    var titles = { byTasks: "по числу задач", byRating: "по рейтингу", byHard: "по сложным задачам", byToday: "за " + (meta ? new Date(meta.updated).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : "сегодня") };
     if (q.length < 2) {
       $("topTitle").innerHTML = "Топ-100 <span>" + titles[topMode] + "</span>";
       if (topData) renderTop(topMode);
@@ -1690,7 +2279,7 @@
     $("viewProfile").hidden = view !== "profile";
     $("viewTasks").hidden = view !== "tasks";
     $("viewTop").hidden = view !== "top";
-    var links = document.querySelectorAll("#topnav a");
+    var links = document.querySelectorAll("#topnav a, #bottomnav a");
     Array.prototype.forEach.call(links, function (a) {
       var on = a.getAttribute("data-view") === view;
       a.classList.toggle("on", on);
@@ -1728,6 +2317,14 @@
   $("sort").addEventListener("change", function () {
     state.sort = $("sort").value;
     state.limit = PAGE;
+    savePrefs();
+    if (profile) drawList();
+  });
+
+  $("period").addEventListener("change", function () {
+    state.period = this.value;
+    state.limit = PAGE;
+    savePrefs();
     if (profile) drawList();
   });
 
@@ -1745,6 +2342,35 @@
   });
 
   $("themeBtn").addEventListener("click", toggleTheme);
+
+  $("paletteBtn").addEventListener("click", openPalette);
+  $("bottomSearch").addEventListener("click", function (ev) {
+    ev.preventDefault();
+    openPalette();
+  });
+  $("paletteInput").addEventListener("input", function () {
+    renderPalette(this.value);
+  });
+  $("paletteInput").addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      if (!paletteItems.length) return;
+      paletteIdx = (paletteIdx + (ev.key === "ArrowDown" ? 1 : -1) + paletteItems.length) % paletteItems.length;
+      var items = $("paletteList").querySelectorAll(".palette-item");
+      Array.prototype.forEach.call(items, function (b, i) {
+        b.classList.toggle("active", i === paletteIdx);
+      });
+      if (items[paletteIdx]) items[paletteIdx].scrollIntoView({ block: "nearest" });
+    } else if (ev.key === "Enter") {
+      ev.preventDefault();
+      if (paletteItems[paletteIdx]) paletteItems[paletteIdx].action();
+    } else if (ev.key === "Escape") {
+      closePalette();
+    }
+  });
+  $("palette").addEventListener("click", function (ev) {
+    if (ev.target === this) closePalette();
+  });
 
   $("tq").addEventListener("input", function () {
     tstate.q = $("tq").value.trim();
@@ -1852,6 +2478,7 @@
 
   $("copyProfile").addEventListener("click", function () { if (currentId) copyText(fileUrl()); });
   $("csvBtn").addEventListener("click", csv);
+  $("cardBtn").addEventListener("click", shareCard);
   $("refreshBtn").addEventListener("click", function () {
     if (!currentId) return;
     tasks = null; catalogIds = null;
@@ -1868,10 +2495,21 @@
   window.addEventListener("hashchange", highlightHash);
   window.addEventListener("scroll", function () {
     $("topBtn").classList.toggle("show", window.scrollY > 600);
+    var tb = document.querySelector(".topbar");
+    if (tb) tb.classList.toggle("scrolled", window.scrollY > 8);
   }, { passive: true });
   $("topBtn").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
   document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "k" || ev.key === "K")) {
+      ev.preventDefault();
+      openPalette();
+      return;
+    }
+    if (ev.key === "Escape" && !$("palette").hidden) {
+      closePalette();
+      return;
+    }
     var sbox = $("nsuggest");
     if (sbox && !sbox.hidden) {
       var sbtns = sbox.querySelectorAll("button");
@@ -1918,6 +2556,9 @@
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     renderRecent();
     applyTheme(currentTheme());
+    loadPrefs();
+    $("sort").value = state.sort;
+    $("period").value = state.period;
     await loadMeta();
     route();
 
