@@ -451,6 +451,16 @@
   .palette-empty{padding:16px;color:var(--muted);font-size:13px}
   .palette-sec{padding:9px 16px 2px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
+  .whint{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .about-link{border:0;background:transparent;color:#4a7ba6;font:inherit;font-size:inherit;cursor:pointer;padding:0;text-decoration:underline}
+  .about{position:fixed;inset:0;z-index:210;background:rgba(8,18,30,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .about[hidden]{display:none}
+  .about-box{position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:#fff;border:1px solid #c9d6e8;border-radius:12px;padding:24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:paletteIn .18s var(--ease)}
+  .about-box h2{font-family:Georgia,"Times New Roman",serif;font-size:22px;color:#1b3f68;margin-bottom:12px}
+  .about-box p{font-size:13.5px;line-height:1.55;color:var(--ink);margin-bottom:9px}
+  .about-box b{color:#123a5e}
+  .about-close{position:absolute;top:8px;right:10px;border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--muted);padding:4px}
+
   @media (max-width:640px){
     body{padding:0}
     .page{border:0;border-radius:0;box-shadow:none;padding-bottom:68px}
@@ -588,6 +598,10 @@
   [data-theme="dark"] .palette-item:hover,[data-theme="dark"] .palette-item.active{background:#16293f}
   [data-theme="dark"] .palette-hint{border-color:#22364a;color:#8fa8c0}
   [data-theme="dark"] .palette-btn{color:#cfe6ff;border-color:rgba(255,255,255,.25)}
+  [data-theme="dark"] .about-box{background:#0f1b2a;border-color:#2a4a6b}
+  [data-theme="dark"] .about-box h2,[data-theme="dark"] .about-box b{color:#cfe6ff}
+  [data-theme="dark"] .about-box p{color:#dbe7f5}
+  [data-theme="dark"] .about-link{color:#88ddff}
 </style>
 </head>
 <body>
@@ -642,6 +656,7 @@
           <button type="button" id="randProfile">🎲 Случайный профиль</button>
         </div>
         <div class="wstat" id="wstat"></div>
+        <p class="whint">Введи ID или найди себя по имени · смотри задачи и даты · <b>Ctrl+K</b> — быстрый поиск по сайту</p>
       </div>
     </div>
     <div class="stats" id="stats" hidden>
@@ -803,7 +818,7 @@
     </div>
   </section>
 
-  <div class="foot">Данные: <a href="https://acmu.ru/" target="_blank" rel="noopener noreferrer">acmu.ru</a> · страница только для чтения · <span id="meta"></span></div>
+  <div class="foot">Данные: <a href="https://acmu.ru/" target="_blank" rel="noopener noreferrer">acmu.ru</a> · страница только для чтения · <span id="meta"></span> · <button class="about-link" id="aboutBtn" type="button">О проекте</button></div>
 </div>
 <button class="top" id="topBtn" type="button" title="Наверх" aria-label="Наверх">↑</button>
 
@@ -819,6 +834,20 @@
     <input id="paletteInput" placeholder="Человек, задача или раздел…" autocomplete="off" spellcheck="false" aria-label="Поиск">
     <div class="palette-list" id="paletteList"></div>
     <div class="palette-hint">↑↓ выбрать · Enter открыть · Esc закрыть</div>
+  </div>
+</div>
+
+<div class="about" id="about" hidden>
+  <div class="about-box" role="dialog" aria-modal="true" aria-label="О проекте">
+    <button class="about-close" id="aboutClose" type="button" aria-label="Закрыть">✕</button>
+    <h2>О проекте</h2>
+    <p><b>Что это.</b> Удобный журнал задач acmu.ru: вводишь свой ID или находишь себя по имени — видишь решённые задачи, даты, сложность, прогресс и что решить дальше.</p>
+    <p><b>Для кого.</b> Для учеников 8 класса и всех, кто решает задачи на acmu.ru.</p>
+    <p><b>Как пользоваться.</b> 1) Найди себя по имени или введи ID. 2) Смотри задачи, даты и статистику. 3) Открывай задачи на acmu.ru. 4) <b>Ctrl+K</b> — быстрый поиск по людям и задачам.</p>
+    <p><b>Данные.</b> Только открытые страницы acmu.ru: имя, место, рейтинг и решённые задачи. Пароли не собираются и не хранятся, ничего не взламывается.</p>
+    <p><b>Технологии.</b> HTML, CSS, JavaScript; Python для сбора данных и статистики; GitHub Pages для хостинга.</p>
+    <p><b>Приватность.</b> Данные публичные; по просьбе профиль можно исключить из базы.</p>
+    <p><b>Автор.</b> Вервыкишка Ярослав, 8 класс.</p>
   </div>
 </div>
 
@@ -2372,6 +2401,12 @@
     if (ev.target === this) closePalette();
   });
 
+  $("aboutBtn").addEventListener("click", function () { $("about").hidden = false; });
+  $("aboutClose").addEventListener("click", function () { $("about").hidden = true; });
+  $("about").addEventListener("click", function (ev) {
+    if (ev.target === this) $("about").hidden = true;
+  });
+
   $("tq").addEventListener("input", function () {
     tstate.q = $("tq").value.trim();
     tstate.limit = 100;
@@ -2508,6 +2543,10 @@
     }
     if (ev.key === "Escape" && !$("palette").hidden) {
       closePalette();
+      return;
+    }
+    if (ev.key === "Escape" && !$("about").hidden) {
+      $("about").hidden = true;
       return;
     }
     var sbox = $("nsuggest");
